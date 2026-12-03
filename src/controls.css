@@ -868,3 +868,140 @@
   font-size: var(--pu-font-size-caption);
   font-variant-numeric: tabular-nums;
 }
+
+/* A panel's section that folds (plan step 4.1, record 0013): its header a bar's height, the name in
+   the title's size and weight, a chevron that turns as it folds, an app's buttons at the right; a
+   summary under it, quiet; the content inset under it; a line between sections. */
+.pu-section {
+  border-bottom: 1px solid var(--pu-color-line);
+}
+
+.pu-section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--pu-space-4);
+  min-height: calc(var(--pu-size-bar) * var(--pu-text-scale, 1));
+  padding: 0 var(--pu-space-8) 0 var(--pu-space-4);
+}
+
+.pu-section-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+}
+
+.pu-section-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--pu-space-4);
+  width: 100%;
+  padding: var(--pu-space-4) var(--pu-space-2);
+  border: 0;
+  border-radius: var(--pu-radius-control);
+  background: none;
+  color: var(--pu-color-text);
+  font-family: inherit;
+  font-size: var(--pu-font-size-title);
+  font-weight: var(--pu-font-weight-strong);
+  line-height: var(--pu-font-line-title);
+  text-align: left;
+  cursor: default;
+  outline: none;
+}
+
+.pu-section-trigger[data-focus-visible] {
+  outline: 2px solid var(--pu-color-accent);
+}
+
+.pu-section-chevron {
+  color: var(--pu-color-text-quiet);
+  transform: rotate(-90deg);
+}
+
+.pu-section[data-expanded] .pu-section-chevron {
+  transform: none;
+}
+
+.pu-section-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pu-section-extra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pu-space-4);
+}
+
+.pu-section-summary {
+  padding: 0 var(--pu-space-8) var(--pu-space-6) calc(var(--pu-space-20) + var(--pu-space-2));
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-caption);
+  line-height: var(--pu-font-line-caption);
+}
+
+.pu-section-panel {
+  padding: 0 var(--pu-space-8) var(--pu-space-10) calc(var(--pu-space-20) + var(--pu-space-2));
+}
+
+/* Labelled values (plan step 4.1, record 0013): the labels in a column of their own, quiet; each
+   value selectable as text, wrapping where it must; a value that differs between the items
+   selected in quiet italics; a note under a value, smaller; a warning in the accent's text, with
+   its sign. */
+.pu-properties {
+  display: grid;
+  grid-template-columns: minmax(64px, max-content) minmax(0, 1fr);
+  column-gap: var(--pu-space-12);
+  row-gap: var(--pu-space-6);
+  margin: 0;
+}
+
+.pu-property {
+  display: contents;
+}
+
+.pu-property-label {
+  color: var(--pu-color-text-quiet);
+  line-height: var(--pu-font-line-text);
+}
+
+.pu-property-value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pu-space-2);
+  min-width: 0;
+  margin: 0;
+  line-height: var(--pu-font-line-text);
+  overflow-wrap: anywhere;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.pu-property-mixed {
+  color: var(--pu-color-text-quiet);
+  font-style: italic;
+}
+
+.pu-property-empty {
+  color: var(--pu-color-text-quiet);
+}
+
+.pu-property-note {
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-caption);
+  line-height: var(--pu-font-line-caption);
+}
+
+.pu-property-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pu-space-4);
+  color: var(--pu-color-accent-text);
+  font-size: var(--pu-font-size-caption);
+  line-height: var(--pu-font-line-caption);
+}

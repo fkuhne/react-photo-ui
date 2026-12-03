@@ -13,3 +13,5 @@ export { Field } from "./Field";
 export { ComboBox } from "./ComboBox";
 export { Tags } from "./Tags";
 export { PopoverContainer } from "./PopoverContainer";
+export { Section } from "./Section";
+export { Properties, Property } from "./Properties";

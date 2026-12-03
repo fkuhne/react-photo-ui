@@ -73,3 +73,11 @@ From the owner on 2026-11-27: "we should also expand the current design system t
 
 - [ ] 3.1 An editor's sliders: a value beside each, typed or dragged, a double click back to its default, fine steps with a key held.
 - [ ] 3.2 Colour: a picker, colour sliders, a colour area and wheel, and swatches, on React Aria's colour components (`ColorPicker`, `ColorSlider`, `ColorArea`, `ColorWheel`, `ColorField`, `ColorSwatch`, in 1.22.1).
+
+## Phase 4: PhotoExif's controls
+
+From the owner on 2026-12-03, for PhotoExif, the owner's fourth photo app, which edits photos' details: "don't forget to use react-photo-ui. feel free to create new components there, as well".
+
+- [x] 4.1 A panel's sections that fold, and labelled values, a value that differs between photos shown as such, for PhotoExif's details panel.
+
+  Done on 2026-12-03 ([0013](decisions/0013-a-panel-s-section-on-react-aria-s-disclosure-and-labelled-values-a-mixed-value-shown-as-such.md)): `Section`, on React Aria's `Disclosure`; `Properties` and `Property`, a description list. On the site's Panels page. See [`docs/package.md`](../docs/package.md#step-41-a-panels-sections-and-labelled-values).

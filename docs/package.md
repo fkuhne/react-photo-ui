@@ -132,6 +132,15 @@ On 2026-11-27, PhotoMatch's plan step 2.91.
 - **Drawn in WebKit,** the site's Panels page, dark and light.
 - **`npm run make`:** `dist/` 108,363 bytes, 23,782 gzipped.
 
+## Step 4.1: a panel's sections and labelled values
+
+On 2026-12-03, for PhotoExif's details panel (its record 0011).
+
+- **`Section`:** React Aria's `Disclosure`, its header a `Heading` holding the trigger, a `Button` with `slot="trigger"`, which React Aria's disclosure wires to its state (its `Disclosure.d.ts`, 1.22.1): Lucide's `chevron-down`, turned a quarter while the section is folded, by `data-expanded`; the name in the title's size and weight; an app's buttons at the header's right, `extra`, outside the trigger; a `summary` under the header, folded or not; the content in `DisclosurePanel`, inset to the name. Enter or Space folds it.
+- **`Properties` and `Property`:** HTML's `dl`, its rows `div`s each holding a `dt` and a `dd`, a grid of a label column and a value column (`display: contents` on the rows); the values selectable as text. `mixed` shows "Several values" in quiet italics, or the app's `mixedText`; `note` a quieter line under the value; `warning` a line in `accent-text` with Lucide's `triangle-alert` ([0013](../spec/decisions/0013-a-panel-s-section-on-react-aria-s-disclosure-and-labelled-values-a-mixed-value-shown-as-such.md)).
+- **Drawn in WebKit,** the site's Panels page, dark and light, by `scripts/snapshot.swift`: each theme's sections, folded and open, with their values, mixed, noted and warned.
+- **`npm run make`:** `dist/` 118,304 bytes, 27,191 gzipped; `npm run check` and `npm test`, 9 tests, pass.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

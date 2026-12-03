@@ -33,3 +33,4 @@ Don't rewrite a record to change its decision. Write a new record and mark the o
 | [0010](0010-two-more-type-sizes-space-24-and-32-a-round-corner-and-colours-for-photos-and-errors.md) | Two more type sizes, space 24 and 32, a round corner, and colours for photos and errors | Accepted | 2026-11-27 |
 | [0011](0011-a-knob-colour-for-switches-and-sliders.md) | A knob colour for switches and sliders | Accepted | 2026-11-27 |
 | [0012](0012-an-app-s-tree-keeps-its-behaviour-the-design-system-draws-its-rows.md) | An app's tree keeps its behaviour; the design system draws its rows | Accepted | 2026-11-27 |
+| [0013](0013-a-panel-s-section-on-react-aria-s-disclosure-and-labelled-values-a-mixed-value-shown-as-such.md) | A panel's section on React Aria's Disclosure, and labelled values, a mixed value shown as such | Accepted | 2026-12-03 |

@@ -2,7 +2,7 @@
 // built in phase 2 or still to come. Each reads the built tokens, contrast and icons, so that it shows what the package holds.
 import { useState, type ReactNode } from "react";
 import { ListBox, ListBoxItem, type Key } from "react-aria-components";
-import { Button, Checkbox, PopoverContainer, ComboBox, Dialog, DialogTitle, Field, ICON_NAMES, Icon, LUCIDE_VERSION, PHOTO_UI_VERSION, Segmented, Select, Slider, Switch, Tags, ToggleButton, type IconName } from "../src";
+import { Button, Checkbox, PopoverContainer, ComboBox, Dialog, DialogTitle, Field, ICON_NAMES, Icon, LUCIDE_VERSION, PHOTO_UI_VERSION, Properties, Property, Section, Segmented, Select, Slider, Switch, Tags, ToggleButton, type IconName } from "../src";
 import tokenTable from "../dist/tokens.json";
 import contrastTable from "../dist/contrast.json";
 
@@ -617,9 +617,51 @@ function TreeRowsExample() {
   );
 }
 
+function SectionsExample() {
+  return (
+    <div style={{ width: 280 }}>
+      <Section title="Time" defaultExpanded>
+        <Properties label="Time">
+          <Property label="Taken" note="From the camera's clock">8 Oct 2024, 16:09:25</Property>
+          <Property label="Time zone">UTC−07:00</Property>
+        </Properties>
+      </Section>
+      <Section title="Place" defaultExpanded summary="3 of 12 photos have no place">
+        <Properties label="Place">
+          <Property label="Town" note="38.7223, −9.1393">Lisbon, Portugal</Property>
+        </Properties>
+      </Section>
+      <Section
+        title="Description"
+        defaultExpanded
+        extra={
+          <Button variant="quiet" aria-label="Clear">
+            Clear
+          </Button>
+        }
+      >
+        <Properties label="Description">
+          <Property label="Title" mixed />
+          <Property label="Author" warning="Its copies differ">M. Silva</Property>
+          <Property label="Keywords" />
+        </Properties>
+      </Section>
+      <Section title="All details" summary="67 fields">
+        <Properties label="All details">
+          <Property label="Make">Apple</Property>
+        </Properties>
+      </Section>
+    </div>
+  );
+}
+
 export function Panels() {
   return (
-    <Page title="Panels, lists, trees and tags" lead="A field that suggests as one types, its list the dropdown's; tags as chips, each with its ×; a tree's rows, the current one softly in the accent. An app's tree keeps its own behaviour; these are its rows.">
+    <Page title="Panels, lists, trees and tags" lead="A panel's sections, each folding from its header, with labelled values, a value that differs between photos shown as such; a field that suggests as one types, its list the dropdown's; tags as chips, each with its ×; a tree's rows, the current one softly in the accent. An app's tree keeps its own behaviour; these are its rows.">
+      <h2>A panel's sections, with labelled values</h2>
+      <InThemes>
+        <SectionsExample />
+      </InThemes>
       <h2>A field that suggests</h2>
       <InThemes>
         <ComboExample />
@@ -633,7 +675,7 @@ export function Panels() {
         <TreeRowsExample />
       </InThemes>
       <h2>Keys</h2>
-      <p>The field: the arrows move in its list, Enter takes a suggestion or what's typed, as the app understands it. The tags: the arrows move between them, Delete removes one. A tree's keys are its app's, by W3C's tree pattern.</p>
+      <p>A section: its header is a button, Enter or Space folds it, Tab moves on to its content. The field: the arrows move in its list, Enter takes a suggestion or what's typed, as the app understands it. The tags: the arrows move between them, Delete removes one. A tree's keys are its app's, by W3C's tree pattern.</p>
     </Page>
   );
 }
