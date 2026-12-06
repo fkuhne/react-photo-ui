@@ -15,7 +15,7 @@ test("Lucide's files read as their shapes, the tag's dot filled in the text's co
   assert.equal(flag[0][0], "path");
   const tag = parse(readFileSync(join(lucide, "tag.svg"), "utf8"), "tag.svg");
   assert.deepEqual(tag.at(-1), ["circle", { cx: "7.5", cy: "7.5", r: ".5", fill: "currentColor" }]);
-  assert.equal(Object.keys(readIcons(lucide)).length, 39);
+  assert.equal(Object.keys(readIcons(lucide)).length, 40);
 });
 
 test("lines keep their x1, y1, x2 and y2", () => {

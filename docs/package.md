@@ -49,6 +49,7 @@ On the owner's planning Mac (as in step 1.1), 2026-11-27:
 
 39 of Lucide's icons, from the npm package `lucide-static` 1.82.0, its `icons/` folder and `LICENSE`, copied unchanged on 2026-11-27: the ones PhotoMatch draws today and those Graphite's mock-ups show. Lucide's licence is ISC, with an MIT notice for the icons derived from Feather, among them `check`, `chevron-*`, `crosshair`, `info`, `minus`, `plus`, `search`, `trash-2`, `x` and `zoom-*`; both travel in `LICENSE-LUCIDE` beside the built files.
 
+- **Added since,** from the same version, unchanged: `pencil`, on 2026-12-06, for the pencils beside the headings of PhotoMatch's Metadata panel, 40 icons in all.
 - **What the files hold:** four shapes, path, circle, line and rect; one fill, the text's colour, on the dot of `tag`. Every root is Lucide's, a 24-unit grid with a line 2 units wide.
 - **`Icon`** draws an icon's shapes in the text's colour at `--pu-icon-size`, 14 px, with a line `--pu-icon-stroke`, 1.4 px, that doesn't scale with the icon (`vector-effect: non-scaling-stroke`): Lucide's own 2 units would be 1.17 px at 14 px (computed). Both follow `--pu-text-scale`. Named for a screen reader with `label`, else hidden from it.
 - **`npm test`:** 9 tests pass, 4 of them the icons': Lucide's files read, `line`'s `x1` to `y2` kept, a script, an image, a style, a handler, another fill and another grid refused by name.
