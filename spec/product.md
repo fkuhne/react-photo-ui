@@ -57,6 +57,7 @@ Its built files are committed, so that a pinned commit is exactly what an app ge
 **Next:**
 - **PhotoDev moved to it,** its copied panels and fields replaced, in Graphite.
 - **PhotoBook moved to it,** with a palette of its own, its warm, paper-like light, over the shared controls: the owner's pick of 2026-11-27, "Shared controls, own palette".
+- **The library's panels, shared,** from the owner on 2026-12-15, in PhotoDev's work: PhotoMatch's Sort and Group, Filters, Tags and Folders panels, with the marks they show and the logic that filters, sorts and groups, moved here, so that PhotoMatch and PhotoDev take one copy instead of two that drift apart (PhotoDev's own copies differed from PhotoMatch's on 186 lines of the filter panel by then). PhotoDev takes them first; PhotoMatch moves to them in its own work (plan phase 5).
 - **PhotoDev's editing controls,** from the owner on 2026-11-27, low priority, after PhotoMatch's: "we should also expand the current design system to other components also, like sliders, color pickers, color sliders/spheres, I mean, the type of component that will be used in PhotoDev (a photo editor)". An editor's sliders, a colour picker, colour sliders, a colour area and wheel (plan phase 3).
 
 **Later, as ideas:**

@@ -81,3 +81,11 @@ From the owner on 2026-12-03, for PhotoExif, the owner's fourth photo app, which
 - [x] 4.1 A panel's sections that fold, and labelled values, a value that differs between photos shown as such, for PhotoExif's details panel.
 
   Done on 2026-12-03 ([0013](decisions/0013-a-panel-s-section-on-react-aria-s-disclosure-and-labelled-values-a-mixed-value-shown-as-such.md)): `Section`, on React Aria's `Disclosure`; `Properties` and `Property`, a description list. On the site's Panels page. See [`docs/package.md`](../docs/package.md#step-41-a-panels-sections-and-labelled-values).
+
+## Phase 5: The library's panels, shared
+
+From the owner on 2026-12-15, in PhotoDev's work, asked whether the panels both apps use should be copied again or moved here: "y" to moving them here. PhotoMatch's code at its commit `342e5af`, made to take the apps' data through its own types and callbacks. *Design choices.*
+
+- [ ] 5.1 The library's model: the types a photo's entry and details take, and the filters, the sorts and the groups, in TypeScript, with tests.
+- [ ] 5.2 The panels: Sort and Group, Filters, Tags and Folders, with the pick, star and label marks, and the field that suggests as one types; on the site.
+- [ ] 5.3 PhotoDev takes them, in place of its copies (its plan step 2.13b); PhotoMatch moves to them in its own work.
