@@ -142,6 +142,16 @@ On 2026-12-03, for PhotoExif's details panel (its record 0011).
 - **Drawn in WebKit,** the site's Panels page, dark and light, by `scripts/snapshot.swift`: each theme's sections, folded and open, with their values, mixed, noted and warned.
 - **`npm run make`:** `dist/` 118,304 bytes, 27,191 gzipped; `npm run check` and `npm test`, 9 tests, pass.
 
+## Step 5.1: the library's model
+
+On 2026-12-15, in PhotoDev's work ([0014](../spec/decisions/0014-the-library-s-panels-photomatch-s-code-the-apps-data-through-our-own-types.md)).
+
+- **`src/library/`:** PhotoMatch's `filters.ts`, `sorting.ts`, `grouping.ts`, `format.ts` and `focusing.ts`, from its commit `342e5af`, unchanged but for their imports. `placeName` also takes a missing place, for an app that reads none.
+- **`types.ts`:** the fields the model reads of a photo's entry and details, by PhotoMatch's names.
+- **Exported** from the package's index, grouping's `Section` as `PhotoSection`.
+- **`scripts/library.test.mjs`:** 3 tests on made-up photos. A pick, stars and an ISO range filter them; the tags' facet counts each tag; the file type names a RAW file's JPEG; they sort by time and by stars, and group by day, every photo once. Through `scripts/extensionless.mjs`, a resolve hook for the tests alone.
+- **The checks:** `npm run check` passes, and `npm test`, 12 tests, passes. `npm run make`: `dist/` 164,379 bytes, 44,561 gzipped.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

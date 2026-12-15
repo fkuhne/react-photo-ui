@@ -15,3 +15,5 @@ export { Tags } from "./Tags";
 export { PopoverContainer } from "./PopoverContainer";
 export { Section } from "./Section";
 export { Properties, Property } from "./Properties";
+// The library's model and panels, shared by PhotoMatch and PhotoDev (plan phase 5).
+export * from "./library";

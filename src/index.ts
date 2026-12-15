@@ -32,3 +32,6 @@ export { Tags, type TagItem, type TagsProps } from "./Tags";
 export { PopoverContainer } from "./PopoverContainer";
 export { Section, type SectionProps } from "./Section";
 export { Properties, Property, type PropertiesProps, type PropertyProps } from "./Properties";
+
+// The library's model and panels, shared by PhotoMatch and PhotoDev (plan phase 5).
+export * from "./library";

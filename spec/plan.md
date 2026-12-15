@@ -86,6 +86,8 @@ From the owner on 2026-12-03, for PhotoExif, the owner's fourth photo app, which
 
 From the owner on 2026-12-15, in PhotoDev's work, asked whether the panels both apps use should be copied again or moved here: "y" to moving them here. PhotoMatch's code at its commit `342e5af`, made to take the apps' data through its own types and callbacks. *Design choices.*
 
-- [ ] 5.1 The library's model: the types a photo's entry and details take, and the filters, the sorts and the groups, in TypeScript, with tests.
+- [x] 5.1 The library's model: the types a photo's entry and details take, and the filters, the sorts and the groups, in TypeScript, with tests.
+
+  Done on 2026-12-15 ([0014](decisions/0014-the-library-s-panels-photomatch-s-code-the-apps-data-through-our-own-types.md)): PhotoMatch's model in `src/library/`, our own types, 3 tests. See [`docs/package.md`](../docs/package.md#step-51-the-librarys-model).
 - [ ] 5.2 The panels: Sort and Group, Filters, Tags and Folders, with the pick, star and label marks, and the field that suggests as one types; on the site.
 - [ ] 5.3 PhotoDev takes them, in place of its copies (its plan step 2.13b); PhotoMatch moves to them in its own work.
