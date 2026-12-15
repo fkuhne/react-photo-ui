@@ -57,6 +57,11 @@ export declare const ICON_SHAPES: {
     }], readonly ["path", {
         readonly d: "M12 3v18";
     }]];
+    readonly crop: readonly [readonly ["path", {
+        readonly d: "M6 2v14a2 2 0 0 0 2 2h14";
+    }], readonly ["path", {
+        readonly d: "M18 22V8a2 2 0 0 0-2-2H2";
+    }]];
     readonly crosshair: readonly [readonly ["circle", {
         readonly cx: "12";
         readonly cy: "12";
@@ -121,6 +126,13 @@ export declare const ICON_SHAPES: {
     readonly funnel: readonly [readonly ["path", {
         readonly d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z";
     }]];
+    readonly history: readonly [readonly ["path", {
+        readonly d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8";
+    }], readonly ["path", {
+        readonly d: "M3 3v5h5";
+    }], readonly ["path", {
+        readonly d: "M12 7v5l4 2";
+    }]];
     readonly image: readonly [readonly ["rect", {
         readonly width: "18";
         readonly height: "18";
@@ -177,6 +189,29 @@ export declare const ICON_SHAPES: {
     readonly minus: readonly [readonly ["path", {
         readonly d: "M5 12h14";
     }]];
+    readonly palette: readonly [readonly ["path", {
+        readonly d: "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z";
+    }], readonly ["circle", {
+        readonly cx: "13.5";
+        readonly cy: "6.5";
+        readonly r: ".5";
+        readonly fill: "currentColor";
+    }], readonly ["circle", {
+        readonly cx: "17.5";
+        readonly cy: "10.5";
+        readonly r: ".5";
+        readonly fill: "currentColor";
+    }], readonly ["circle", {
+        readonly cx: "6.5";
+        readonly cy: "12.5";
+        readonly r: ".5";
+        readonly fill: "currentColor";
+    }], readonly ["circle", {
+        readonly cx: "8.5";
+        readonly cy: "7.5";
+        readonly r: ".5";
+        readonly fill: "currentColor";
+    }]];
     readonly "panel-left": readonly [readonly ["rect", {
         readonly width: "18";
         readonly height: "18";
@@ -209,6 +244,11 @@ export declare const ICON_SHAPES: {
         readonly d: "m15 14 5-5-5-5";
     }], readonly ["path", {
         readonly d: "M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13";
+    }]];
+    readonly "rotate-ccw": readonly [readonly ["path", {
+        readonly d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8";
+    }], readonly ["path", {
+        readonly d: "M3 3v5h5";
     }]];
     readonly "rotate-cw": readonly [readonly ["path", {
         readonly d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8";
@@ -256,6 +296,17 @@ export declare const ICON_SHAPES: {
         readonly d: "M8 10v4";
     }], readonly ["path", {
         readonly d: "M8 12H3";
+    }]];
+    readonly spline: readonly [readonly ["circle", {
+        readonly cx: "19";
+        readonly cy: "5";
+        readonly r: "2";
+    }], readonly ["circle", {
+        readonly cx: "5";
+        readonly cy: "19";
+        readonly r: "2";
+    }], readonly ["path", {
+        readonly d: "M5 17A12 12 0 0 1 17 5";
     }]];
     readonly star: readonly [readonly ["path", {
         readonly d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z";
