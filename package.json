@@ -19,6 +19,7 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./controls.css": "./dist/controls.css",
+    "./library.css": "./dist/library.css",
     "./tokens.json": "./dist/tokens.json",
     "./package.json": "./package.json"
   },

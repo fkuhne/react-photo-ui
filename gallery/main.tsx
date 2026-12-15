@@ -5,8 +5,10 @@ import { StrictMode, useEffect, useMemo, useState, type ReactNode } from "react"
 import { createRoot } from "react-dom/client";
 import { Icon, PHOTO_UI_VERSION, type IconName } from "../src";
 import { Buttons, Choices, Colour, Depth, Fields, Icons, Overview, Panels, Popovers, Space, Type } from "./pages";
+import { LibraryPanels } from "./library";
 import "../dist/tokens.css";
 import "../dist/controls.css";
+import "../dist/library.css";
 import "./site.css";
 
 interface Route {
@@ -30,6 +32,7 @@ const ROUTES: Route[] = [
   { path: "controls/choices", title: "Choices, sliders, switches", icon: "sliders-horizontal", section: "Controls", page: () => <Choices /> },
   { path: "controls/popovers", title: "Popovers and dialogs", icon: "chevron-down", section: "Controls", page: () => <Popovers /> },
   { path: "controls/panels", title: "Panels, tags and trees", icon: "panel-left", section: "Controls", page: () => <Panels /> },
+  { path: "library/panels", title: "Library panels", icon: "folder", section: "Library", page: () => <LibraryPanels /> },
 ];
 
 type Theme = "system" | "dark" | "light" | "paper";

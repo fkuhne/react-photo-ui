@@ -1,6 +1,6 @@
 # 0014. The library's panels: PhotoMatch's code, the apps' data through our own types
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-15
 
 ## Context
@@ -32,12 +32,13 @@ PhotoDev's details carry the same field names, as both come from `rust-photo-lib
 
   The fields are the ones the model reads, under PhotoMatch's names, so PhotoMatch's own types pass as they are. PhotoDev fills them from its core.
 - **What's an app's own comes in as a callback or a value:**
-  - a folder's subfolders, a promise from the app;
-  - a tag's right-click menu, the app's native one;
-  - the key named in a tooltip, such as Open Folder's.
+  - a folder's subfolders, a promise from the app, `loadSubfolders`;
+  - a tag's right-click menu, the app's native one, `onTagMenu`; without it, a tag has no menu;
+  - the key named in a tooltip, such as Open Folder's, `openKey`.
 
   The focus helpers come along, as they're the panels' own.
 - **The model's exports keep their names,** but for grouping's `Section`, exported as `PhotoSection`, since `Section` is the panel's folding section.
+- **Their styles,** PhotoMatch's rules for them, are `photo-ui/library.css`, loaded after the controls'. Each applies inside an element of class `pu-library` only, written `:where(.pu-library) …`: the rules' plain names, such as `.muted` and `.field`, reach nothing else in an app, and `:where()` adds no weight, so an app's own rule still wins over one of them.
 - **Its tests** run on the built `dist/`, with a resolve hook for the tests alone. `dist/` writes its imports without an extension, as the apps' bundlers take them, which Node's own loader doesn't.
 
 ## Alternatives considered
@@ -48,6 +49,8 @@ PhotoDev's details carry the same field names, as both come from `rust-photo-lib
 | Rewrite the panels here, from scratch | PhotoMatch's are the ones its self-check and its photographer have proven. Copying them unchanged keeps that. |
 | The filters, sorts and groups in `rust-photo-library`, as commands | A move of PhotoMatch's interface logic into its core, a larger change for PhotoMatch than this. The panels would still need the model in the page, to count and filter as the photographer clicks. |
 | The apps' `api.ts` types imported here | The design system would depend on an app's code. |
+| The styles' classes renamed `pu-…`, as the controls' are | Every class PhotoMatch's code, its self-check and its own CSS name would change with them, a larger change than the move, and away from "copied unchanged". |
+| The styles unscoped | `.muted`, `.small`, `.field`, `.stars` and `.clear` are plain names that another app, PhotoBook among them, may use for its own. |
 
 ## Consequences
 
@@ -63,4 +66,4 @@ PhotoDev's details carry the same field names, as both come from `rust-photo-lib
 
 - PhotoMatch's `app/src/` at `342e5af`, read on 2026-12-15.
 - PhotoDev's diff against it, on 2026-12-15: 186, 107 and 101 lines.
-- Our own tests: [`docs/package.md`](../../docs/package.md), step 5.1.
+- Our own tests: [`docs/package.md`](../../docs/package.md), steps 5.1 and 5.2.

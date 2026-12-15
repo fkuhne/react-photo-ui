@@ -373,3 +373,19 @@ pre {
   align-items: center;
   gap: var(--pu-space-8);
 }
+
+/* The library's panels, as an app's side panel holds them (plan step 5.2): its width, and its
+   height, scrolled. */
+.library-sample {
+  align-self: stretch;
+  display: flex;
+  max-height: 640px;
+  border: 1px solid var(--pu-color-line);
+  border-radius: var(--pu-radius-control);
+  overflow: hidden;
+}
+
+.library-sample > .folders-panel {
+  flex: 1;
+  border: 0;
+}

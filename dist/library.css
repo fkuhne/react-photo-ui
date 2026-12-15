@@ -1,0 +1,507 @@
+/* The library's panels (plan step 5.2, record 0014): Folders, Sort, Filters and Tags, and a photo's
+   marks, as PhotoMatch draws them, from its app/src/App.css at its commit 342e5af, its own
+   selectors left out: its grid's captions, its large view's overlay, its details panel.
+
+   Loaded after tokens.css and controls.css. Its rules apply inside an element of class
+   `pu-library`, which an app puts on the view that holds the panels, so that its plain names, such
+   as .muted and .field, reach nothing else. :where() keeps each rule as weak as its selector
+   alone, so an app's own rule still wins over it as before. */
+
+:where(.pu-library) .rating-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pu-space-4);
+}
+
+:where(.pu-library) .stars {
+  color: var(--pu-color-accent-text);
+  font-size: var(--pu-font-size-caption);
+  letter-spacing: 1px;
+}
+
+:where(.pu-library) .flag,
+:where(.pu-library) .reject {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--pu-color-text);
+}
+
+:where(.pu-library) .reject {
+  color: var(--pu-color-label-red);
+}
+
+:where(.pu-library) .label-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: var(--pu-radius-full);
+}
+
+:where(.pu-library) .label-dot.red {
+  background: var(--pu-color-label-red);
+}
+
+:where(.pu-library) .label-dot.yellow {
+  background: var(--pu-color-label-yellow);
+}
+
+:where(.pu-library) .label-dot.green {
+  background: var(--pu-color-label-green);
+}
+
+:where(.pu-library) .label-dot.blue {
+  background: var(--pu-color-label-blue);
+}
+
+:where(.pu-library) .label-dot.none {
+  border: 1px solid var(--pu-color-text-quiet);
+}
+
+/* The Folders panel (plan step 2.66, record 0052): the photographer's folders, a tree. */
+:where(.pu-library) .folders-panel {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--pu-space-10) var(--pu-space-6) var(--pu-space-24);
+  background: var(--pu-color-panel);
+  border-left: 1px solid var(--pu-color-line);
+}
+
+:where(.pu-library) .folders-panel.at-left {
+  border-left: 0;
+  border-right: 1px solid var(--pu-color-line);
+}
+
+/* Sort and Filters under the folders (plan step 2.99, record 0090): the panel pads its folders by 6
+   points, the sections' bands bleed 12 to its edges, so their box takes the difference. The first
+   band is the Sort's, set apart from the folders as a section is from another. */
+:where(.pu-library) .library-sections {
+  margin: var(--pu-space-20) calc(-1 * var(--pu-space-6)) 0;
+  padding: 0 var(--pu-space-12);
+}
+
+:where(.pu-library) .library-sections > .panel-section:first-of-type > header {
+  margin-top: 0;
+}
+
+/* A band, as the Tools panel's sections have (the owner, 2026-11-29). */
+:where(.pu-library) .folders-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  margin: calc(-1 * var(--pu-space-10)) calc(-1 * var(--pu-space-6)) var(--pu-space-8);
+  padding: var(--pu-space-2) var(--pu-space-10) var(--pu-space-2) var(--pu-space-12);
+  background: var(--pu-color-canvas);
+  border-bottom: 1px solid var(--pu-color-line);
+}
+
+:where(.pu-library) .folders-head h2 {
+  margin: 0;
+  font-size: var(--pu-font-size-title);
+  font-weight: var(--pu-font-weight-strong);
+}
+
+:where(.pu-library) .folders-tree,
+:where(.pu-library) .folders-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:where(.pu-library) .folder-note {
+  min-height: calc(22px * var(--pu-text-scale, 1));
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-text);
+}
+
+:where(.pu-library) .folders-empty {
+  margin: var(--pu-space-4) var(--pu-space-8);
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-text);
+  line-height: 1.45;
+}
+
+/* Each section's header a band across the panel, a step darker than it, its name a size larger,
+   so that Sort, Tags and Filters stand apart from the labels inside them, Group By and Pick (the
+   owner, 2026-11-29). The band is the gap between sections. */
+:where(.pu-library) .panel-section + .panel-section {
+  margin-top: var(--pu-space-20);
+}
+
+:where(.pu-library) .panel-section > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  margin: 0 calc(-1 * var(--pu-space-12)) var(--pu-space-10);
+  padding: var(--pu-space-4) var(--pu-space-12);
+  background: var(--pu-color-canvas);
+  border-block: 1px solid var(--pu-color-line);
+}
+
+/* The first band at the panel's top edge. */
+:where(.pu-library) .panel-section:first-of-type > header {
+  margin-top: calc(-1 * var(--pu-space-12));
+  border-top: 0;
+}
+
+:where(.pu-library) .panel-section h2 {
+  margin: 0;
+  font-size: var(--pu-font-size-title);
+}
+
+:where(.pu-library) .section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pu-space-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pu-color-text);
+  font: inherit;
+  font-weight: var(--pu-font-weight-strong);
+  cursor: pointer;
+}
+
+/* Bigger, from the owner on 2026-11-03 (plan step 2.40). */
+:where(.pu-library) .chevron {
+  flex: none;
+  fill: var(--pu-color-text-quiet);
+  transition: transform 0.12s;
+}
+
+:where(.pu-library) .section-toggle:hover .chevron {
+  fill: var(--pu-color-text);
+}
+
+:where(.pu-library) .panel-section.folded .chevron {
+  transform: rotate(-90deg);
+}
+
+:where(.pu-library) .sort-fields {
+  display: grid;
+  gap: var(--pu-space-6);
+  margin: var(--pu-space-10) 0 var(--pu-space-2);
+}
+
+:where(.pu-library) .group-fields {
+  margin-top: var(--pu-space-12);
+}
+
+:where(.pu-library) .group-label {
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-caption);
+  font-weight: var(--pu-font-weight-strong);
+  letter-spacing: var(--pu-font-tracking-label);
+  text-transform: uppercase;
+}
+
+:where(.pu-library) .filter-count {
+  margin: var(--pu-space-4) 0 var(--pu-space-8);
+  color: var(--pu-color-text-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.pu-library) .filter {
+  padding: var(--pu-space-10) 0;
+  border-top: 1px solid var(--pu-color-line);
+}
+
+:where(.pu-library) .filter h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 16px;
+  margin: 0 0 var(--pu-space-6);
+  font-size: var(--pu-font-size-caption);
+  font-weight: var(--pu-font-weight-strong);
+  letter-spacing: var(--pu-font-tracking-label);
+  text-transform: uppercase;
+  color: var(--pu-color-text-quiet);
+}
+
+:where(.pu-library) .field {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: var(--pu-space-6);
+  margin: var(--pu-space-4) 0;
+  color: var(--pu-color-text-quiet);
+}
+
+:where(.pu-library) .range {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--pu-space-6);
+}
+
+/* The circled × that clears a filter: the design system's quiet button, at the circle's size. */
+:where(.pu-library) .clear.pu-button {
+  width: 16px;
+  min-height: 0;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pu-radius-full);
+  color: var(--pu-color-text-quiet);
+}
+
+:where(.pu-library) .clear.pu-button[data-hovered] {
+  background: none;
+  color: var(--pu-color-text);
+}
+
+:where(.pu-library) .clear svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* A filter field: flat, typed in or chosen from a list. */
+:where(.pu-library) .combo {
+  position: relative;
+  min-width: 0;
+}
+
+/* The design system's field (plan step 2.88), room at its end for the arrow or the ×. */
+:where(.pu-library) .combo .pu-field {
+  width: 100%;
+  padding-right: var(--pu-space-24);
+}
+
+:where(.pu-library) .combo.invalid .pu-field {
+  border-color: var(--pu-color-error);
+}
+
+:where(.pu-library) .combo .clear,
+:where(.pu-library) .combo-arrow {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+}
+
+:where(.pu-library) .combo-arrow {
+  color: var(--pu-color-text-quiet);
+  pointer-events: none;
+}
+
+/* The design system's popover and list rows, where PhotoMatch's field places them. */
+:where(.pu-library) .combo-list {
+  position: fixed;
+  z-index: 40;
+  max-height: 240px;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+:where(.pu-library) .combo-list .pu-listbox-item {
+  display: block;
+  line-height: var(--pu-size-menu-row);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:where(.pu-library) .combo-list .pu-listbox-item:hover:not([data-focused]) {
+  background: var(--pu-color-selected);
+}
+
+/* One column no wider than the panel: a long name is cut, its count kept at the right edge, the
+   panel never scrolling sideways (the owner, 2026-11-28, of a Sinar back's model name). */
+:where(.pu-library) .checklist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pu-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.pu-library) .checklist label {
+  display: flex;
+  align-items: center;
+  gap: var(--pu-space-6);
+  min-width: 0;
+}
+
+:where(.pu-library) .checklist .value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.pu-library) .checklist .count {
+  flex: none;
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pick and label filters, drawn as their marks (plan step 2.17). */
+:where(.pu-library) .toggles {
+  display: flex;
+  gap: var(--pu-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The pick and label filters, one line (plan step 2.88 and the owner's look, 2026-11-27): small
+   chips, an icon and its count, no edge until on. */
+:where(.pu-library) .toggles .pu-toggle {
+  gap: var(--pu-space-6);
+  width: 100%;
+  min-height: 24px;
+  padding: 0 var(--pu-space-6);
+  border-color: transparent;
+  background: none;
+}
+
+:where(.pu-library) .toggles .pu-toggle[data-hovered] {
+  background: var(--pu-color-control);
+}
+
+:where(.pu-library) .toggles .pu-toggle[data-selected] {
+  border-color: var(--pu-color-edge);
+  background: var(--pu-color-chip);
+}
+
+/* While some are on, the others dim: their photos are the ones hidden. */
+:where(.pu-library) .toggles.filtering .pu-toggle:not([data-selected]) {
+  opacity: 0.45;
+}
+
+:where(.pu-library) .toggle-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(.pu-library) .toggles .flag,
+:where(.pu-library) .toggles .reject {
+  width: 14px;
+  height: 14px;
+}
+
+:where(.pu-library) .toggles .count {
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The name is said on hover, and read by screen readers. */
+:where(.pu-library) .toggles .value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The labels are small dots with their counts; one that's on is a chip like the others. */
+:where(.pu-library) .toggles.label .label-dot {
+  width: 12px;
+  height: 12px;
+}
+
+/* The stars filter, one line: the switch, then the stars, flat; what they show is in the header. */
+:where(.pu-library) .stars-line {
+  display: flex;
+  align-items: center;
+  gap: var(--pu-space-12);
+}
+
+:where(.pu-library) .stars-compare .pu-segment {
+  min-width: 24px;
+  padding: 0 var(--pu-space-6);
+}
+
+:where(.pu-library) .star-row {
+  display: flex;
+  align-items: center;
+}
+
+:where(.pu-library) .star-row button {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pu-color-edge);
+  cursor: default;
+}
+
+/* A star drawn, outlined until it's one of those shown, then filled in the accent; pointing at one
+   shows what clicking it would light, in the same colours: nothing grows, nothing glows. */
+:where(.pu-library) .star-row .star.lit {
+  color: var(--pu-color-accent-text);
+}
+
+:where(.pu-library) .star-row .star.lit svg {
+  fill: currentColor;
+}
+
+:where(.pu-library) .star-row .star:not(.lit):hover {
+  color: var(--pu-color-text-quiet);
+}
+
+/* What the stars show, in the section's header, as typed, not in capitals. */
+:where(.pu-library) .filter h3 .stars-says {
+  flex: 1;
+  margin-left: var(--pu-space-8);
+  color: var(--pu-color-text-quiet);
+  font-weight: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.pu-library) .muted {
+  color: var(--pu-color-text-quiet);
+}
+
+:where(.pu-library) .small {
+  font-size: var(--pu-font-size-caption);
+}
+
+/* The photographer's tags (plan step 2.55, record 0042): the photos' tags as chips, each with an
+ * × to take it off; one on only some of them dimmed, with how many, a click adding it to all; and
+ * the field that adds them. In the side panel, and in a box over the large view from ⌘K. */
+:where(.pu-library) .tags-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pu-space-8);
+}
+
+/* The design system's chips (plan step 2.91): a tag on some of the photos only, dashed and quieter,
+   with how many it's on. */
+:where(.pu-library) .tag-chips .pu-tag.partial {
+  border-style: dashed;
+}
+
+:where(.pu-library) .tag-chips .pu-tag.partial .tag-name {
+  color: var(--pu-color-text-quiet);
+}
+
+:where(.pu-library) .tag-chips .pu-tag.partial[data-hovered] .tag-name {
+  color: var(--pu-color-text);
+}
+
+:where(.pu-library) .tag-chips .tag-share {
+  margin-left: var(--pu-space-6);
+  font-size: var(--pu-font-size-caption);
+}
+
+/* The design system's fields, as wide as their place. */
+:where(.pu-library) .tag-input,
+:where(.pu-library) .tag-rename {
+  width: 100%;
+}

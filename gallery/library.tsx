@@ -1,0 +1,185 @@
+// The site's page for the library's panels (plan step 5.2, record 0014): Folders, with Sort, Tags
+// and Filters under it, as PhotoMatch's library panel holds them, working on a dozen made-up photos,
+// in each theme; and a photo's marks.
+import { useMemo, useState } from "react";
+import {
+  DEFAULT_GROUPING,
+  DEFAULT_SORT,
+  FilterPanel,
+  FoldersPanel,
+  LabelDot,
+  matches,
+  NO_FILTERS,
+  PickMark,
+  RatingMarks,
+  SortSection,
+  TagsSection,
+  type FolderNode,
+  type Grouping,
+  type Label,
+  type PhotoEntry,
+  type PhotoInfo,
+  type Pick,
+  type Sort,
+  type StarsCompare,
+} from "../src";
+import { Code, InThemes, Page } from "./pages";
+
+const folder = (path: string, hasSubfolders = false, missing = false): FolderNode => ({ path, name: path.split("/").pop()!, hasSubfolders, missing, package: false });
+const ROOTS = [folder("/Pictures/2026", true), folder("/Volumes/Card/DCIM", true, true)];
+const SUBFOLDERS: Record<string, FolderNode[]> = {
+  "/Pictures/2026": [folder("/Pictures/2026/Lisbon", true), folder("/Pictures/2026/Porto")],
+  "/Pictures/2026/Lisbon": [folder("/Pictures/2026/Lisbon/Alfama")],
+};
+const loadSubfolders = async (path: string) => SUBFOLDERS[path] ?? [];
+/** From the folder added down to `path`, each folder on the way. */
+const chainTo = (path: string) => path.slice(ROOTS[0].path.length).split("/").filter(Boolean).reduce((chain, name) => [...chain, `${chain[chain.length - 1]}/${name}`], [ROOTS[0].path]);
+
+/** A dozen photos, made up: their ratings, tags and details. */
+const PHOTOS: { entry: PhotoEntry; info: PhotoInfo }[] = [
+  ["picked", 5, "red", ["Travel|Portugal", "Tram"], "FE 35mm F1.8", 100, "10:02"],
+  ["picked", 4, "none", ["Travel|Portugal"], "FE 35mm F1.8", 100, "10:05"],
+  ["unpicked", 3, "green", ["Travel|Portugal", "Food"], "FE 85mm F1.8", 400, "12:40"],
+  ["rejected", 1, "none", [], "FE 85mm F1.8", 6400, "21:15"],
+  ["unpicked", 0, "none", [], "FE 35mm F1.8", 200, "15:30"],
+  ["picked", 5, "yellow", ["Family"], "FE 24-70mm F2.8 GM II", 800, "18:00"],
+  ["unpicked", 2, "blue", ["Family"], "FE 24-70mm F2.8 GM II", 1600, "19:10"],
+  ["unpicked", 0, "none", ["Tram"], "FE 35mm F1.8", 100, "10:07"],
+  ["picked", 3, "red", ["Travel|Portugal", "Tram"], "FE 85mm F1.8", 250, "11:20"],
+  ["rejected", 0, "none", [], "FE 35mm F1.8", 3200, "22:00"],
+  ["unpicked", 4, "green", ["Food"], "FE 85mm F1.8", 500, "13:05"],
+  ["unpicked", 1, "none", [], "FE 24-70mm F2.8 GM II", 100, "16:45"],
+].map(([pick, stars, label, tags, lens, iso, time], i) => ({
+  entry: { name: `DSC0${1201 + i}.ARW`, folder: "/Pictures/2026/Lisbon", rating: { pick: pick as Pick, stars: stars as number, label: label as Label }, companion: null, tags: tags as string[] },
+  info: {
+    make: "Sony", model: i % 3 ? "ILCE-7M4" : "ILCE-1", lens: lens as string, capturedAt: `2026-0${5 + (i % 2)}-1${i % 4} ${time}:00`, capturedMs: null,
+    iso: iso as number, shutterSeconds: 1 / (125 * (1 + (i % 4))), aperture: [1.8, 2.8, 4, 5.6][i % 4], focalLengthMm: lens === "FE 85mm F1.8" ? 85 : 35, width: 7008, height: 4672,
+  },
+}));
+
+function LibraryExample() {
+  const [open, setOpen] = useState(["/Pictures/2026", "/Pictures/2026/Lisbon"]);
+  const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
+  const [grouping, setGrouping] = useState<Grouping>(DEFAULT_GROUPING);
+  const [filters, setFilters] = useState(NO_FILTERS);
+  const [starsCompare, setStarsCompare] = useState<StarsCompare>("atLeast");
+  const [photos, setPhotos] = useState(PHOTOS.map((p) => p.entry));
+  const [folds, setFolds] = useState({ sort: true, tags: false, filters: true });
+  const infos = PHOTOS.map((p) => p.info);
+  const shown = useMemo(() => photos.filter((p, i) => matches(p, infos[i], filters)).length, [photos, infos, filters]);
+  const folderTags = useMemo(() => [...new Set(photos.flatMap((p) => p.tags))].sort(), [photos]);
+  const retag = (change: (tags: string[]) => string[], only?: (p: PhotoEntry) => boolean) =>
+    setPhotos((all) => all.map((p) => (!only || only(p) ? { ...p, tags: [...new Set(change(p.tags))] } : p)));
+  const fold = (key: keyof typeof folds) => () => setFolds((f) => ({ ...f, [key]: !f[key] }));
+  /** The first two photos stand for those selected, for the Tags section. */
+  const selected = (p: PhotoEntry) => p.name === photos[0].name || p.name === photos[1].name;
+
+  return (
+    <div className="pu-library library-sample">
+      <FoldersPanel
+        id="library-sample"
+        side="left"
+        roots={ROOTS}
+        chain={open}
+        counts={{ "/Pictures/2026/Lisbon": 12, "/Pictures/2026/Lisbon/Alfama": 30, "/Pictures/2026/Porto": 48 }}
+        onOpen={(path) => path.startsWith(ROOTS[0].path) && setOpen(chainTo(path))}
+        onAdd={() => {}}
+        onMenu={() => {}}
+        loadSubfolders={loadSubfolders}
+        openKey="⌘O"
+        sections={
+          <>
+            <SortSection
+              sort={sort}
+              onSort={(key) => setSort((s) => ({ ...s, key }))}
+              onWay={(way) => setSort((s) => ({ ...s, ways: { ...s.ways, [s.key]: way } }))}
+              grouping={grouping}
+              onGroup={(key) => setGrouping((g) => ({ ...g, key }))}
+              onGroupWay={(way) => setGrouping((g) => ({ ...g, ways: { ...g.ways, [g.key]: way } }))}
+              severalFolders={false}
+              open={folds.sort}
+              onToggle={fold("sort")}
+            />
+            <TagsSection
+              photos={photos.filter(selected)}
+              folderTags={folderTags}
+              onAdd={(tags) => retag((t) => [...t, ...tags], selected)}
+              onRemove={(tag) => retag((t) => t.filter((x) => x !== tag), selected)}
+              open={folds.tags}
+              onToggle={fold("tags")}
+            />
+            <FilterPanel
+              photos={photos}
+              infos={infos}
+              filters={filters}
+              onChange={setFilters}
+              starsCompare={starsCompare}
+              onStarsCompare={setStarsCompare}
+              shown={shown}
+              reading={null}
+              open={folds.filters}
+              onToggle={fold("filters")}
+              onRenameTag={(from, to) => retag((t) => t.map((x) => (x === from ? to : x)))}
+              onRemoveTag={(tag) => retag((t) => t.filter((x) => x !== tag))}
+            />
+          </>
+        }
+      />
+    </div>
+  );
+}
+
+function MarksExample() {
+  return (
+    <div className="pu-library" style={{ display: "grid", gap: "var(--pu-space-8)" }}>
+      <RatingMarks rating={{ pick: "picked", stars: 4, label: "red" }} />
+      <RatingMarks rating={{ pick: "rejected", stars: 0, label: "none" }} />
+      <span style={{ display: "flex", gap: "var(--pu-space-8)", alignItems: "center" }}>
+        {(["red", "yellow", "green", "blue"] as Label[]).map((label) => (
+          <LabelDot key={label} label={label} />
+        ))}
+        <PickMark pick="unpicked" />
+      </span>
+    </div>
+  );
+}
+
+export function LibraryPanels() {
+  return (
+    <Page
+      title="Library panels"
+      lead="The panels PhotoMatch and PhotoDev both show beside their grid: the photographer's folders, then Sort and Group, Tags and Filters, each folding from its header. Each filter counts the photos that pass the others, and clears back to Any with its circled ×. They take the app's photos through the library's own types, and give back what changed; the app keeps its photos, reads its folders and saves its tags."
+    >
+      <h2>Folders, Sort, Tags and Filters</h2>
+      <p>On a dozen made-up photos. Tags acts on the first two, as though they were selected.</p>
+      <InThemes>
+        <LibraryExample />
+      </InThemes>
+      <h2>A photo's marks</h2>
+      <InThemes>
+        <MarksExample />
+      </InThemes>
+      <h2>Using them</h2>
+      <p>
+        Load <code>photo-ui/library.css</code> after the tokens and the controls, and put the class <code>pu-library</code> on the view that holds the
+        panels: its rules reach nothing outside it.
+      </p>
+      <Code>{`
+import "photo-ui/tokens.css";
+import "photo-ui/controls.css";
+import "photo-ui/library.css";
+import { FilterPanel, FoldersPanel, matches, NO_FILTERS } from "photo-ui";
+
+<div className="pu-library">
+  <FoldersPanel roots={roots} chain={chain} counts={counts} onOpen={openFolder}
+    loadSubfolders={(path) => invoke("subfolders", { path })} openKey="⌘O" … />
+</div>`}</Code>
+      <h2>Keys</h2>
+      <p>
+        The folders: the arrows move between them without opening any, ← and → close and open one, Enter opens it, as W3C's tree pattern has it; a click
+        leaves the keys with the photos. A filter's field: the arrows move in its list, Enter takes a value or what's typed, Esc puts it back. Tags: Enter adds
+        what's typed, commas between tags.
+      </p>
+    </Page>
+  );
+}

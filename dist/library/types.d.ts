@@ -51,3 +51,13 @@ export interface PhotoInfo {
     position?: Position | null;
     place?: Place | null;
 }
+/** A folder in the Folders panel, as the app reads it. */
+export interface FolderNode {
+    path: string;
+    name: string;
+    hasSubfolders: boolean;
+    /** Not there: a drive unplugged, or the folder moved or deleted. */
+    missing: boolean;
+    /** A package, as the Photos library, which the panel doesn't open by itself. */
+    package: boolean;
+}

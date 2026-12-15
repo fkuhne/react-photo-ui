@@ -1,5 +1,6 @@
-// The library's model, shared by PhotoMatch and PhotoDev (plan step 5.1, record 0014): its types,
-// its filters, sorts and groups, and the formatting and focus helpers the panels use.
+// The library's model and panels, shared by PhotoMatch and PhotoDev (plan steps 5.1 and 5.2, record
+// 0014): its types, its filters, sorts and groups, the formatting and focus helpers, and the panels
+// that show them, drawn by `photo-ui/library.css`.
 export * from "./types";
 export * from "./filters";
 export * from "./sorting";
@@ -19,3 +20,11 @@ export {
 } from "./grouping";
 export * from "./format";
 export * from "./focusing";
+
+// The panels (plan step 5.2).
+export { ClearButton, ComboField } from "./ComboField";
+export { FilterPanel, type TagMenu } from "./FilterPanel";
+export { FoldersPanel } from "./FoldersPanel";
+export { LabelDot, PickMark, RatingMarks } from "./RatingMarks";
+export { PanelSection, SortSection } from "./SidePanel";
+export { TagsEditor, TagsSection } from "./TagsPanel";

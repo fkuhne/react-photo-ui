@@ -17,7 +17,7 @@ const tokens = (context: Context) => tokenTable[context] as Record<string, Entry
 const names = (prefix: string) => Object.keys(tokens("graphite-dark")).filter((n) => n.startsWith(prefix));
 const v = (name: string) => `var(${name})`;
 
-function Page({ title, lead, children }: { title: string; lead: ReactNode; children?: ReactNode }) {
+export function Page({ title, lead, children }: { title: string; lead: ReactNode; children?: ReactNode }) {
   return (
     <article className="page">
       <header style={{ display: "flex", flexDirection: "column", gap: "var(--pu-space-6)" }}>
@@ -29,7 +29,7 @@ function Page({ title, lead, children }: { title: string; lead: ReactNode; child
   );
 }
 
-function Code({ children }: { children: string }) {
+export function Code({ children }: { children: string }) {
   return <pre className="code">{children.trim()}</pre>;
 }
 
@@ -285,7 +285,7 @@ export function Icons({ query }: { query: string }) {
 }
 
 /** The same examples in each theme, side by side, each on a panel of its own colours. */
-function InThemes({ children }: { children: ReactNode }) {
+export function InThemes({ children }: { children: ReactNode }) {
   return (
     <div className="in-themes">
       {CONTEXTS.map((c) => (

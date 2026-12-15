@@ -13,6 +13,7 @@ How `photo-ui` is laid out, built and taken, and what each step measured, with t
 - **`scripts/tokens.mjs`:** the tokens into `dist/tokens.css`, `dist/tokens.json` and `dist/contrast.json`; its tests in `scripts/tokens.test.mjs`.
 - **`scripts/icons.mjs`:** the icons' shapes into `src/icon-data.ts`; its tests in `scripts/icons.test.mjs`. `npm test` runs both.
 - **`scripts/snapshot.swift`:** draws pages of the site in WebKit, off screen, into PNG files, on a Mac.
+- **`src/library/` and `src/library.css`:** the library's model and panels, PhotoMatch's code, shared by PhotoMatch and PhotoDev ([0014](../spec/decisions/0014-the-library-s-panels-photomatch-s-code-the-apps-data-through-our-own-types.md)); the stylesheet exported as `photo-ui/library.css`, loaded after the controls'.
 
 ## Choices the build makes
 
@@ -151,6 +152,25 @@ On 2026-12-15, in PhotoDev's work ([0014](../spec/decisions/0014-the-library-s-p
 - **Exported** from the package's index, grouping's `Section` as `PhotoSection`.
 - **`scripts/library.test.mjs`:** 3 tests on made-up photos. A pick, stars and an ISO range filter them; the tags' facet counts each tag; the file type names a RAW file's JPEG; they sort by time and by stars, and group by day, every photo once. Through `scripts/extensionless.mjs`, a resolve hook for the tests alone.
 - **The checks:** `npm run check` passes, and `npm test`, 12 tests, passes. `npm run make`: `dist/` 164,379 bytes, 44,561 gzipped.
+
+## Step 5.2: the library's panels
+
+On 2026-12-15, in PhotoDev's work, on the owner's planning Mac (Apple M3, 8 GB, macOS 14.3, Node 22.22.0) ([0014](../spec/decisions/0014-the-library-s-panels-photomatch-s-code-the-apps-data-through-our-own-types.md)).
+
+- **`src/library/`:** PhotoMatch's `FilterPanel.tsx`, `SidePanel.tsx`, `TagsPanel.tsx`, `FoldersPanel.tsx`, `ComboField.tsx` and `RatingMarks.tsx`, from its commit `342e5af`, each saying so at its top. Changed only where they reached into PhotoMatch:
+  - **imports:** the design system's controls from beside them, the types from `types.ts`;
+  - **`FoldersPanel`:** `loadSubfolders(path)`, a promise from the app, in place of PhotoMatch's `subfolders`; `openKey`, the key named on its + button, in place of PhotoMatch's `OPEN_KEY`;
+  - **`FilterPanel`:** `onTagMenu(tag, rename, remove)`, the app's menu for a tag, in place of PhotoMatch's native `tagMenu`; without it, a tag has no menu. PhotoMatch passes its `tagMenu` as it is.
+  - **`types.ts`:** `FolderNode`, PhotoMatch's fields.
+- **Exported** from the package's index: `FilterPanel`, `FoldersPanel`, `SortSection`, `TagsSection`, `TagsEditor`, `PanelSection`, `ComboField`, `ClearButton`, `RatingMarks`, `LabelDot`, `PickMark`, and the type `TagMenu`.
+- **`src/library.css`,** exported as `photo-ui/library.css`: PhotoMatch's 84 rules for them, from its `App.css` at `342e5af`, every one on the design system's tokens. 8 rules of PhotoMatch's own were left out: its grid's captions, its large view's overlay and its details panel. 76 are kept, 507 lines.
+  - **Scoped:** each rule applies inside an element of class `pu-library` only, so their plain names, such as `.muted`, `.field` and `.chevron`, reach nothing else in an app, or in PhotoBook. Each selector is `:where(.pu-library) …`, which adds no weight, so an app's own rule wins over it as it did over PhotoMatch's.
+  - **Every token it names** is defined in `tokens.css` or `controls.css`, checked with `grep`.
+- **The site's Library panels page,** `#/library/panels`: Folders, with Sort, Tags and Filters under it, working on a dozen made-up photos, in each theme; and a photo's marks.
+- **`scripts/panels.test.mjs`:** 3 tests, the panels rendered to HTML by `react-dom/server` on made-up photos: the filters' "2 of 3 photos", a tag's row and the stars; folded, the count alone; Sort, Tags' "1 of 2" and "Add tags to 2 photos", a photo's stars and label; the folders' tree, the folder open selected, one missing "Not found", and nothing read before the page runs its effects. `scripts/extensionless.mjs` also tries a folder's `index.js`, as a bundler does.
+- **The checks:** `npm run check` passes, and `npm test`, 15 tests, passes. `npm run make`: `dist/` 226,229 bytes, 65,132 gzipped; `library.css` 13,388 bytes, 3,365 gzipped.
+- **Drawn in WebKit** by `scripts/snapshot.swift`, the Library panels page, dark: in each theme, the folders open three levels, the open one in the soft accent; the filters count 12 of 12, picks 4, 6 and 2, labels 2, 1, 2, 1 and 6, tags with "No tags" 4; Taken, ISO and aperture show the folder's bounds as hints. In a first drawing the open folders' arrows pointed right: an off-screen WebKit view didn't run the arrow's 0.12 s turn. Drawn again with transitions off, they point down.
+- **Not tried:** clicks and keys, which the snapshot tool can't make. They're PhotoMatch's, checked by its self-check, and by PhotoDev's once it takes them (step 5.3).
 
 ## The popovers' theme
 

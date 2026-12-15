@@ -1,0 +1,60 @@
+// The library's panels (plan step 5.2, record 0014), as built into dist/: rendered to HTML on a few
+// made-up photos, without a browser, to check that each renders with what an app gives it, and
+// counts what it should. Their clicks and keys are PhotoMatch's, checked by its self-check, and by
+// PhotoDev's once it takes them (plan step 5.3).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { register } from "node:module";
+
+register("./extensionless.mjs", import.meta.url);
+const { createElement: h } = await import("react");
+const { renderToStaticMarkup } = await import("react-dom/server");
+const ui = await import("../dist/index.js");
+const { DEFAULT_GROUPING, DEFAULT_SORT, NO_FILTERS, FilterPanel, FoldersPanel, RatingMarks, SortSection, TagsSection } = ui;
+
+const photo = (name, pick, stars, label, tags = []) => ({ name, folder: "/shots", rating: { pick, stars, label }, companion: null, tags });
+const photos = [photo("a.ARW", "picked", 4, "red", ["Travel|Japan"]), photo("b.ARW", "rejected", 1, "none"), photo("c.ARW", "unpicked", 5, "green", ["Travel|Japan", "Family"])];
+const infos = photos.map(() => null);
+const nothing = () => {};
+
+test("the filters say how many photos pass, and count each tag", () => {
+  const html = renderToStaticMarkup(
+    h("div", { className: "pu-library" },
+      h(FilterPanel, { photos, infos, filters: NO_FILTERS, onChange: nothing, starsCompare: "atLeast", onStarsCompare: nothing, shown: 2, reading: null, open: true, onToggle: nothing, onRenameTag: nothing, onRemoveTag: nothing }),
+    ),
+  );
+  assert.match(html, /2 of 3 photos/);
+  assert.match(html, /data-tag="Travel\|Japan"/);
+  assert.match(html, /data-check="stars-5"/);
+  // Folded, only the header and the count show.
+  const folded = renderToStaticMarkup(h(FilterPanel, { photos, infos, filters: NO_FILTERS, onChange: nothing, starsCompare: "atLeast", onStarsCompare: nothing, shown: 3, reading: null, open: false, onToggle: nothing, onRenameTag: nothing, onRemoveTag: nothing }));
+  assert.match(folded, /3 of 3 photos/);
+  assert.doesNotMatch(folded, /data-check="stars-5"/);
+});
+
+test("Sort, Tags and a photo's marks render", () => {
+  const sort = renderToStaticMarkup(h(SortSection, { sort: DEFAULT_SORT, onSort: nothing, onWay: nothing, grouping: DEFAULT_GROUPING, onGroup: nothing, onGroupWay: nothing, severalFolders: false, open: true, onToggle: nothing }));
+  assert.match(sort, /data-check="sort-by"/);
+  const tags = renderToStaticMarkup(h(TagsSection, { photos: photos.slice(0, 2), folderTags: ["Family", "Travel|Japan"], onAdd: nothing, onRemove: nothing, open: true, onToggle: nothing }));
+  assert.match(tags, /1 of 2/);
+  assert.match(tags, /Add tags to 2 photos/);
+  const marks = renderToStaticMarkup(h(RatingMarks, { rating: photos[0].rating }));
+  assert.match(marks, /aria-label="4 stars"/);
+  assert.match(marks, /data-label="red"/);
+});
+
+test("the folders' tree shows the folders added, and reads subfolders through the app", async () => {
+  const asked = [];
+  const loadSubfolders = async (path) => (asked.push(path), []);
+  const roots = [{ path: "/shots", name: "shots", hasSubfolders: false, missing: false, package: false }, { path: "/gone", name: "gone", hasSubfolders: true, missing: true, package: false }];
+  const html = renderToStaticMarkup(h(FoldersPanel, { id: "folders", side: "left", roots, chain: ["/shots"], counts: { "/shots": 3 }, onOpen: nothing, onAdd: nothing, onMenu: nothing, loadSubfolders, openKey: "⌘O" }));
+  assert.match(html, /role="tree"/);
+  // The + button's title, with `openKey`, is set once it's on the page, which HTML alone doesn't show.
+  assert.match(html, /aria-label="Open Folder…"/);
+  assert.match(html, /aria-selected="true"[^>]*data-path="\/shots"/);
+  assert.match(html, /Not found/);
+  // Rendering to HTML runs no effects, so nothing is read yet.
+  assert.deepEqual(asked, []);
+  const empty = renderToStaticMarkup(h(FoldersPanel, { id: "folders", side: "right", roots: [], chain: [], counts: {}, onOpen: nothing, onAdd: nothing, onMenu: nothing, loadSubfolders }));
+  assert.match(empty, /folders-empty/);
+});
