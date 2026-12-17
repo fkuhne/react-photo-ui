@@ -665,6 +665,21 @@
   outline: none;
 }
 
+/* A panel at the bottom (plan step 5.7): the line across its top, dragged up and down. */
+:where(.pu-library) .splitter.bottom {
+  top: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 8px;
+  cursor: row-resize;
+}
+
+:where(.pu-library) .splitter.bottom:hover,
+:where(.pu-library) .splitter.bottom:focus-visible {
+  background: linear-gradient(to bottom, transparent 3px, var(--pu-color-accent) 3px, var(--pu-color-accent) 5px, transparent 5px);
+}
+
 /* The open folder at the window's foot (its plan step 2.39): as much of the path's end as fits. */
 :where(.pu-library) .folder-path {
   flex: 1 1 0;

@@ -98,6 +98,11 @@ test("the window's frame: the panels' widths as the window narrows, a panel's ed
   assert.match(edge, /role="separator"/);
   assert.match(edge, /aria-valuenow="270"/);
   assert.match(edge, /left:266px/);
+  // A panel at the bottom: the line across its top, its height from the foot (plan step 5.7).
+  const strip = renderToStaticMarkup(h(Splitter, { name: "Filmstrip", side: "bottom", at: 80, least: 60, most: 260, controls: "strip", check: "strip-edge", onResize: nothing, onReset: nothing, onHide: nothing }));
+  assert.match(strip, /aria-orientation="horizontal"/);
+  assert.match(strip, /bottom:76px/);
+  assert.match(strip, /usual height/);
   const path = renderToStaticMarkup(h(FolderPath, { path: "/Users/a/Pictures/Lisbon" }));
   assert.match(path, /title="\/Users\/a\/Pictures\/Lisbon"/);
 });

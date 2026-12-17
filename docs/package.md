@@ -217,6 +217,15 @@ On 2026-12-17, for PhotoDev's plan step 2.13e: the owner asked that PhotoDev's l
 - **`scripts/panels.test.mjs`:** 1 test: the widths as the window narrows, the edge's place and values, the path's title.
 - **The checks:** `npm run check` passes, and `npm test`, 18 tests, passes. `npm run make`: `dist/` 264,407 bytes, 79,283 gzipped. The edge wasn't dragged on screen here; PhotoDev's self-check drags it.
 
+## Step 5.7: a panel's edge at the bottom
+
+On 2026-12-17, for PhotoDev: the owner asked to resize its strip of photos under the photo, "like how we do with vertical panels". PhotoMatch has no panel at the bottom, so its `Splitter` has no such side. By record 0014's rules, the change PhotoDev needs is made here, as step 5.4 gave the panel's button its bottom side.
+- **`src/library/Splitter.tsx`:** `side: "bottom"`. The line goes across the top of a panel at the photos' foot, `at` points from the bottom, and is dragged up and down. ↑ grows the panel and ↓ shrinks it. Its separator says `aria-orientation="horizontal"`, and its tip says "the usual height". The left and right sides are PhotoMatch's, as they were.
+- **`library.css`:** `.splitter.bottom`, 8 points high across the panel, with a row-resize pointer, and the accent line across it on hover and focus.
+- **The site:** the Library panels page shows a strip under a photo with its edge.
+- **`scripts/panels.test.mjs`:** the frame's test renders the bottom edge too: its orientation, its place 4 points under the line, and its tip.
+- **The checks:** `npm run check` passes, and `npm test`, 18 tests, passes. `npm run make`: `dist/` 265,441 bytes, 79,571 gzipped. The edge wasn't dragged on screen here; PhotoDev's self-check drags it.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

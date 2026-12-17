@@ -210,6 +210,34 @@ function FrameExample() {
   );
 }
 
+function StripExample() {
+  const [height, setHeight] = useState(64);
+  const least = 48;
+  const most = 120;
+  return (
+    <div style={{ position: "relative", display: "flex", flexDirection: "column", height: 220, border: "1px solid var(--pu-color-line)" }}>
+      <div style={{ flex: "1 1 0", display: "grid", placeItems: "center", color: "var(--pu-color-text-quiet)" }}>The photo</div>
+      <div id="frame-strip" style={{ flex: "none", height, display: "flex", gap: "var(--pu-space-6)", padding: "var(--pu-space-6)", background: "var(--pu-color-panel)", borderTop: "1px solid var(--pu-color-line)", boxSizing: "border-box" }}>
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} style={{ aspectRatio: "3 / 2", height: "100%", background: "var(--pu-color-selected)", borderRadius: 2 }} />
+        ))}
+      </div>
+      <Splitter
+        name="Filmstrip"
+        side="bottom"
+        at={height}
+        least={least}
+        most={most}
+        controls="frame-strip"
+        check="strip-edge"
+        onResize={(h) => setHeight(Math.round(Math.min(most, Math.max(least, h))))}
+        onReset={() => setHeight(64)}
+        onHide={() => setHeight(least)}
+      />
+    </div>
+  );
+}
+
 export function LibraryPanels() {
   return (
     <Page
@@ -232,6 +260,10 @@ export function LibraryPanels() {
       <p>A side panel's edge, dragged to resize it, a double click for its usual width, ← and → from the keyboard; and the open folder at the window's foot, as much of its path's end as fits.</p>
       <InThemes>
         <FrameExample />
+      </InThemes>
+      <p>A panel at the photos' foot, as PhotoDev's strip of photos: the line across its top, dragged up and down, ↑ and ↓ from the keyboard.</p>
+      <InThemes>
+        <StripExample />
       </InThemes>
       <h2>Using them</h2>
       <p>
