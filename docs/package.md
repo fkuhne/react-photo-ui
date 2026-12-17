@@ -172,6 +172,15 @@ On 2026-12-15, in PhotoDev's work, on the owner's planning Mac (Apple M3, 8 GB, 
 - **Drawn in WebKit** by `scripts/snapshot.swift`, the Library panels page, dark: in each theme, the folders open three levels, the open one in the soft accent; the filters count 12 of 12, picks 4, 6 and 2, labels 2, 1, 2, 1 and 6, tags with "No tags" 4; Taken, ISO and aperture show the folder's bounds as hints. In a first drawing the open folders' arrows pointed right: an off-screen WebKit view didn't run the arrow's 0.12 s turn. Drawn again with transitions off, they point down.
 - **Not tried:** clicks and keys, which the snapshot tool can't make. They're PhotoMatch's, checked by its self-check, and by PhotoDev's once it takes them (step 5.3).
 
+## Step 5.3: PhotoDev takes them
+
+On 2026-12-17, in PhotoDev's plan step 2.13b, its record 0043, at `142b983`:
+- **Its copies of November deleted:** `FilterPanel.tsx`, `SidePanel.tsx`, `ComboField.tsx`, `RatingMarks.tsx`, `filters.ts`, `sorting.ts` and `format.ts`, and 528 lines of their CSS.
+- **Its side panel:** Sort with Group By, Tags for the photos selected, and Filters, from here; `photo-ui/library.css` loaded after the controls', and `pu-library` on the app's root.
+- **Its entries pass as they are:** its core lists each photo's name, subfolder and tags by the fields `types.ts` names, and its details carry `capturedMs`.
+- **Its checks:** the folder self-check tags a photo through the panels' calls, finds the tag in its chips and the Filters' Tags, renames it across the folder, and undoes both; the grid groups by folder.
+- **Put right on the way,** at `142b983`: `types.ts` said an entry's `folder` was in full and its tags' levels were joined by `|`. PhotoMatch's own comments, at `342e5af`, say the folder is relative to the folder opened, and the levels are joined by ` > `. The tests' and the site's made-up photos follow.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

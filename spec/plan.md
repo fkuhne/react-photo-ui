@@ -92,4 +92,6 @@ From the owner on 2026-12-15, in PhotoDev's work, asked whether the panels both 
 - [x] 5.2 The panels: Sort and Group, Filters, Tags and Folders, with the pick, star and label marks, and the field that suggests as one types; on the site.
 
   Done on 2026-12-15 ([0014](decisions/0014-the-library-s-panels-photomatch-s-code-the-apps-data-through-our-own-types.md)): PhotoMatch's six panels in `src/library/`, the app's folders, tag menu and key as props; their styles in `photo-ui/library.css`, inside `pu-library`; the site's Library panels page; 3 tests. See [`docs/package.md`](../docs/package.md#step-52-the-librarys-panels).
-- [ ] 5.3 PhotoDev takes them, in place of its copies (its plan step 2.13b); PhotoMatch moves to them in its own work.
+- [x] 5.3 PhotoDev takes them, in place of its copies (its plan step 2.13b); PhotoMatch moves to them in its own work.
+
+  Done on 2026-12-17 for PhotoDev, at `142b983`: its seven copies deleted, Sort with Group By, Tags and Filters in its side panel inside `pu-library`, its folder self-check tagging, renaming and undoing through them. See [`docs/package.md`](../docs/package.md#step-53-photodev-takes-them). PhotoMatch's move is its own work, and record 0014's one assumption waits for it.
