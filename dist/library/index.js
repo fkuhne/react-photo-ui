@@ -14,3 +14,6 @@ export { FoldersPanel } from "./FoldersPanel";
 export { LabelDot, PickMark, RatingMarks } from "./RatingMarks";
 export { PanelSection, SortSection } from "./SidePanel";
 export { TagsEditor, TagsSection } from "./TagsPanel";
+// File → Rename… (plan step 5.5).
+export { RenamePanel } from "./RenamePanel";
+export { PARTS, READY, dateIn, extensionOf, namesFor, parse, stemOf, whenOf } from "./naming";

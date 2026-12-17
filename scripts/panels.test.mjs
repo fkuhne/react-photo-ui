@@ -69,3 +69,17 @@ test("a panel's button is pressed while its panel shows, its part drawn on its s
   assert.match(left, /aria-pressed="false"/);
   assert.match(left, /<line x1="7" y1="1" x2="7" y2="13"/);
 });
+
+test("rename's names: a pattern's parts in any case, the date from the capture time or the file's, the sequence padded", () => {
+  const { namesFor, parse, whenOf, extensionOf, stemOf } = ui;
+  assert.equal(parse("{date}_{Lens}_{Sequence}").unknown, "{Lens}");
+  assert.equal(parse("Shoot_{Sequence").unknown, null, "a brace left open is text");
+  const shot = whenOf("2026-11-24 14:03:07", null);
+  assert.deepEqual(shot, { year: "2026", month: "11", day: "24", time: "140307", fromFile: false });
+  const file = whenOf(null, new Date(2025, 0, 2, 3, 4, 5).getTime());
+  assert.equal(file.fromFile, true);
+  const renamer = { pattern: "", date: "compact", digits: 3 };
+  const names = namesFor("{Date}_{Name}_{Sequence}", [{ name: "DSC1.ARW", when: shot }, { name: "DSC2.ARW", when: file }, { name: "IMG.jpg", when: null }], renamer, 9);
+  assert.deepEqual(names, ["20261124_DSC1_009", "20250102_DSC2_010", "_IMG_011"]);
+  assert.equal(stemOf("DSC1.ARW") + extensionOf("DSC1.ARW"), "DSC1.ARW");
+});

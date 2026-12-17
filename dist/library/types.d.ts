@@ -61,3 +61,41 @@ export interface FolderNode {
     /** A package, as the Photos library, which the panel doesn't open by itself. */
     package: boolean;
 }
+/** How File → Rename… writes a date: 2026-11-24, or 20261124. */
+export type DateForm = "dashed" | "compact";
+/** The pattern File → Rename… keeps for next time, its date's form, and the sequence's digits. */
+export interface Renamer {
+    pattern: string;
+    date: DateForm;
+    digits: number;
+}
+/** A photo's new name, before its extension, by its index in the folder open. */
+export interface NewName {
+    index: number;
+    stem: string;
+}
+/** Why a name isn't one both systems allow, or the listing shows. */
+export type NameFault = {
+    kind: "empty";
+} | {
+    kind: "character";
+    character: string;
+} | {
+    kind: "ending";
+} | {
+    kind: "hidden";
+} | {
+    kind: "reserved";
+    name: string;
+} | {
+    kind: "tooLong";
+};
+/** What renaming a photo would do: its name not allowed; a file's outside the run, whatever its
+ * extension; another photo's of the run too; or no change. */
+export interface RenameCheck {
+    index: number;
+    fault: NameFault | null;
+    taken: boolean;
+    shared: boolean;
+    unchanged: boolean;
+}

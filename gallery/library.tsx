@@ -12,6 +12,7 @@ import {
   NO_FILTERS,
   PickMark,
   RatingMarks,
+  RenamePanel,
   SortSection,
   TagsSection,
   type FolderNode,
@@ -20,9 +21,11 @@ import {
   type PhotoEntry,
   type PhotoInfo,
   type Pick,
+  type RenameCheck,
   type Sort,
   type StarsCompare,
 } from "../src";
+import { Button } from "../src";
 import { Code, InThemes, Page } from "./pages";
 
 const folder = (path: string, hasSubfolders = false, missing = false): FolderNode => ({ path, name: path.split("/").pop()!, hasSubfolders, missing, package: false });
@@ -144,6 +147,37 @@ function MarksExample() {
   );
 }
 
+/** File → Rename… on three made-up photos: "Paris_002" is a file's already, as the app would say. */
+function RenameExample() {
+  const [open, setOpen] = useState(false);
+  const [done, setDone] = useState("");
+  const photos = [
+    { index: 0, name: "DSC00412.ARW", capturedAt: "2026-11-24 14:03:07" },
+    { index: 1, name: "DSC00413.ARW", capturedAt: "2026-11-24 14:05:51" },
+    { index: 2, name: "IMG_0081.jpg", capturedAt: null },
+  ];
+  const check = async (names: { index: number; stem: string }[]): Promise<RenameCheck[]> =>
+    names.map((n) => ({ index: n.index, fault: null, taken: n.stem.toLowerCase() === "paris_002", shared: false, unchanged: false }));
+  return (
+    <div style={{ display: "flex", gap: "var(--pu-space-12)", alignItems: "center" }}>
+      <Button onPress={() => setOpen(true)}>Rename 3 photos…</Button>
+      <span>{done}</span>
+      {open && (
+        <RenamePanel
+          check={check}
+          photos={photos}
+          renamer={{ pattern: "Paris_{Sequence}", date: "dashed", digits: 3 }}
+          onRename={(names, keepBoth) => {
+            setDone(`${names.map((n) => n.stem).join(", ")}${keepBoth ? ", keeping both" : ""}`);
+            setOpen(false);
+          }}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </div>
+  );
+}
+
 export function LibraryPanels() {
   return (
     <Page
@@ -159,6 +193,9 @@ export function LibraryPanels() {
       <InThemes>
         <MarksExample />
       </InThemes>
+      <h2>File → Rename…</h2>
+      <p>One photo by a name typed, or many by a pattern of text and parts, each photo's name before and after as the app checks them, before anything moves. Here the second name is a file's already.</p>
+      <RenameExample />
       <h2>Using them</h2>
       <p>
         Load <code>photo-ui/library.css</code> after the tokens and the controls, and put the class <code>pu-library</code> on the view that holds the

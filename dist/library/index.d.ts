@@ -10,3 +10,5 @@ export { FoldersPanel } from "./FoldersPanel";
 export { LabelDot, PickMark, RatingMarks } from "./RatingMarks";
 export { PanelSection, SortSection } from "./SidePanel";
 export { TagsEditor, TagsSection } from "./TagsPanel";
+export { RenamePanel, type RenamedPhoto } from "./RenamePanel";
+export { PARTS, READY, dateIn, extensionOf, namesFor, parse, stemOf, whenOf, type Part, type When } from "./naming";

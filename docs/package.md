@@ -192,6 +192,20 @@ On 2026-12-17, for PhotoDev: the owner asked for "an icon doing the same for the
 - **`scripts/panels.test.mjs`:** 1 test: pressed while shown, its `data-check`, the bottom band and the left line where they belong.
 - **The checks:** `npm run check` passes, and `npm test`, 16 tests, passes. `npm run make`: `dist/` 229,140 bytes, 66,484 gzipped.
 
+## Step 5.5: the rename panel
+
+On 2026-12-17, for PhotoDev's plan step 2.13c. Record 0014's rules settled its choices: PhotoMatch's code, unchanged but for its imports; what's an app's own, as a callback.
+- **`src/library/RenamePanel.tsx`:** PhotoMatch's `RenamePanel.tsx` at `342e5af`. File → Rename…: one photo by a name typed, or many by a pattern of text and parts, `{Name}`, `{Date}`, `{Time}` and `{Sequence}`, each photo's name before and after, before anything moves. What changed:
+  - **The core's two calls are the app's callbacks:** `check(names)`, each name's fault, taken, shared or unchanged; and `modifiedTimes(indices)`, optional, the files' times for the photos with no capture time. PhotoMatch passed its folder's generation to both; the app's callbacks close over theirs.
+  - **The dialog's frame carries `pu-library`,** as a dialog opens at the page's end, outside the app's view, where `library.css` wouldn't reach it otherwise.
+  - **`IS_MAC`,** for the buttons' order, is PhotoMatch's own test, `navigator.userAgent.includes("Mac")`.
+- **`src/library/naming.ts`:** PhotoMatch's, its imports alone changed: the parts, the ready patterns, `whenOf`, `namesFor`.
+- **`types.ts`:** PhotoMatch's `DateForm`, `Renamer`, `NewName`, `NameFault` and `RenameCheck`, from its `api.ts`, by its own names; a photo is known by its index in the folder open.
+- **`library.css`:** PhotoMatch's 19 rules for the dialog, and its dialogs' box, `.keys-panel`, `.rename-keys` and `.setting-name`. The frame's own rules are written on it, `.rename-panel:where(.pu-library)`; the others inside it, as the library's are.
+- **The site:** the Library panels page opens it on three made-up photos, one new name a file's already.
+- **`scripts/panels.test.mjs`:** 1 test of the names: a part not known, a brace left open, the date from the capture time or the file's, the sequence padded.
+- **The checks:** `npm run check` passes, and `npm test`, 17 tests, passes. `npm run make`: `dist/` 252,585 bytes, 74,394 gzipped. The dialog wasn't looked at on screen here; PhotoDev's self-check opens it.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

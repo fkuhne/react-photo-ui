@@ -505,3 +505,143 @@
 :where(.pu-library) .tag-rename {
   width: 100%;
 }
+
+/* File → Rename… (plan step 5.5): PhotoMatch's rules for its dialog, from its App.css at 342e5af,
+   with its dialogs' box and the setting's name. The dialog opens outside the app's view, so its
+   frame carries pu-library itself: the frame's own rules are written on it, the others inside it. */
+.keys-panel:where(.pu-library) {
+  display: block;
+  min-width: calc(360px * var(--pu-text-scale, 1));
+  padding: var(--pu-space-20) var(--pu-space-24);
+}
+
+/* Rename's keys, around its content, taking no room of its own. */
+:where(.pu-library) .rename-keys {
+  display: contents;
+}
+
+.keys-panel:where(.pu-library) h2 {
+  margin: 0 0 var(--pu-space-12);
+  font-size: var(--pu-font-size-heading);
+}
+
+:where(.pu-library) .setting-name {
+  font-weight: var(--pu-font-weight-strong);
+}
+
+/* File → Rename… (plan step 2.72, record 0057): the name or the pattern, its parts, and every
+   photo's name before and after. */
+.rename-panel:where(.pu-library) {
+  display: grid;
+  gap: var(--pu-space-12);
+  width: min(calc(640px * var(--pu-text-scale, 1)), calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+}
+
+.rename-panel:where(.pu-library) h2 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.pu-library) .rename-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pu-space-8) var(--pu-space-12);
+}
+
+:where(.pu-library) .rename-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pu-space-6);
+}
+
+:where(.pu-library) .rename-name {
+  flex: 1;
+  min-width: 0;
+}
+
+:where(.pu-library) .rename-name input,
+:where(.pu-library) .rename-typed {
+  flex: 1;
+  min-width: 0;
+}
+
+:where(.pu-library) .rename-typed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pu-space-2);
+}
+
+.rename-panel:where(.pu-library) input[type="number"] {
+  width: calc(64px * var(--pu-text-scale, 1));
+}
+
+:where(.pu-library) .rename-extension {
+  color: var(--pu-color-text-quiet);
+}
+
+:where(.pu-library) .rename-list {
+  margin: 0;
+  padding: var(--pu-space-6) var(--pu-space-8);
+  min-height: calc(80px * var(--pu-text-scale, 1));
+  max-height: calc(260px * var(--pu-text-scale, 1));
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--pu-color-line);
+  border-radius: var(--pu-radius-control);
+  background: var(--pu-color-field);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.pu-library) .rename-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  gap: var(--pu-space-8);
+  padding: var(--pu-space-2) 0;
+}
+
+:where(.pu-library) .rename-before,
+:where(.pu-library) .rename-after {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.pu-library) .rename-before,
+:where(.pu-library) .rename-arrow {
+  color: var(--pu-color-text-quiet);
+}
+
+:where(.pu-library) .rename-note {
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-caption);
+}
+
+:where(.pu-library) .rename-taken .rename-note {
+  color: var(--pu-color-accent-text);
+}
+
+:where(.pu-library) .rename-wrong .rename-after,
+:where(.pu-library) .rename-wrong .rename-note,
+:where(.pu-library) .rename-status-wrong {
+  color: var(--pu-color-error);
+}
+
+:where(.pu-library) .rename-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pu-space-12);
+}
+
+:where(.pu-library) .rename-status {
+  color: var(--pu-color-text-quiet);
+}
+
+:where(.pu-library) .rename-buttons {
+  display: inline-flex;
+  gap: var(--pu-space-8);
+}
