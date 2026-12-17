@@ -18,12 +18,12 @@ export interface Rating {
 export interface PhotoEntry {
   /** Its file's name. */
   name: string;
-  /** The folder it's in, in full. */
+  /** The subfolder it's in, relative to the folder opened; "" for that folder itself. */
   folder: string;
   rating: Rating;
   /** The JPEG shot beside a RAW file, if any. */
   companion: string | null;
-  /** The photographer's tags, with their levels as "Travel|Japan". */
+  /** The photographer's tags, each its levels joined by " > ", as "Travel > Japan", sorted. */
   tags: string[];
   /** Gone from its folder while it's listed. */
   gone?: boolean;

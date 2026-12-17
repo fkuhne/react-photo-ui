@@ -37,20 +37,20 @@ const chainTo = (path: string) => path.slice(ROOTS[0].path.length).split("/").fi
 
 /** A dozen photos, made up: their ratings, tags and details. */
 const PHOTOS: { entry: PhotoEntry; info: PhotoInfo }[] = [
-  ["picked", 5, "red", ["Travel|Portugal", "Tram"], "FE 35mm F1.8", 100, "10:02"],
-  ["picked", 4, "none", ["Travel|Portugal"], "FE 35mm F1.8", 100, "10:05"],
-  ["unpicked", 3, "green", ["Travel|Portugal", "Food"], "FE 85mm F1.8", 400, "12:40"],
+  ["picked", 5, "red", ["Travel > Portugal", "Tram"], "FE 35mm F1.8", 100, "10:02"],
+  ["picked", 4, "none", ["Travel > Portugal"], "FE 35mm F1.8", 100, "10:05"],
+  ["unpicked", 3, "green", ["Travel > Portugal", "Food"], "FE 85mm F1.8", 400, "12:40"],
   ["rejected", 1, "none", [], "FE 85mm F1.8", 6400, "21:15"],
   ["unpicked", 0, "none", [], "FE 35mm F1.8", 200, "15:30"],
   ["picked", 5, "yellow", ["Family"], "FE 24-70mm F2.8 GM II", 800, "18:00"],
   ["unpicked", 2, "blue", ["Family"], "FE 24-70mm F2.8 GM II", 1600, "19:10"],
   ["unpicked", 0, "none", ["Tram"], "FE 35mm F1.8", 100, "10:07"],
-  ["picked", 3, "red", ["Travel|Portugal", "Tram"], "FE 85mm F1.8", 250, "11:20"],
+  ["picked", 3, "red", ["Travel > Portugal", "Tram"], "FE 85mm F1.8", 250, "11:20"],
   ["rejected", 0, "none", [], "FE 35mm F1.8", 3200, "22:00"],
   ["unpicked", 4, "green", ["Food"], "FE 85mm F1.8", 500, "13:05"],
   ["unpicked", 1, "none", [], "FE 24-70mm F2.8 GM II", 100, "16:45"],
 ].map(([pick, stars, label, tags, lens, iso, time], i) => ({
-  entry: { name: `DSC0${1201 + i}.ARW`, folder: "/Pictures/2026/Lisbon", rating: { pick: pick as Pick, stars: stars as number, label: label as Label }, companion: null, tags: tags as string[] },
+  entry: { name: `DSC0${1201 + i}.ARW`, folder: "", rating: { pick: pick as Pick, stars: stars as number, label: label as Label }, companion: null, tags: tags as string[] },
   info: {
     make: "Sony", model: i % 3 ? "ILCE-7M4" : "ILCE-1", lens: lens as string, capturedAt: `2026-0${5 + (i % 2)}-1${i % 4} ${time}:00`, capturedMs: null,
     iso: iso as number, shutterSeconds: 1 / (125 * (1 + (i % 4))), aperture: [1.8, 2.8, 4, 5.6][i % 4], focalLengthMm: lens === "FE 85mm F1.8" ? 85 : 35, width: 7008, height: 4672,

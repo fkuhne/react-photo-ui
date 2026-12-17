@@ -12,8 +12,8 @@ const { renderToStaticMarkup } = await import("react-dom/server");
 const ui = await import("../dist/index.js");
 const { DEFAULT_GROUPING, DEFAULT_SORT, NO_FILTERS, FilterPanel, FoldersPanel, RatingMarks, SortSection, TagsSection } = ui;
 
-const photo = (name, pick, stars, label, tags = []) => ({ name, folder: "/shots", rating: { pick, stars, label }, companion: null, tags });
-const photos = [photo("a.ARW", "picked", 4, "red", ["Travel|Japan"]), photo("b.ARW", "rejected", 1, "none"), photo("c.ARW", "unpicked", 5, "green", ["Travel|Japan", "Family"])];
+const photo = (name, pick, stars, label, tags = []) => ({ name, folder: "", rating: { pick, stars, label }, companion: null, tags });
+const photos = [photo("a.ARW", "picked", 4, "red", ["Travel > Japan"]), photo("b.ARW", "rejected", 1, "none"), photo("c.ARW", "unpicked", 5, "green", ["Travel > Japan", "Family"])];
 const infos = photos.map(() => null);
 const nothing = () => {};
 
@@ -24,7 +24,7 @@ test("the filters say how many photos pass, and count each tag", () => {
     ),
   );
   assert.match(html, /2 of 3 photos/);
-  assert.match(html, /data-tag="Travel\|Japan"/);
+  assert.match(html, /data-tag="Travel &gt; Japan"/);
   assert.match(html, /data-check="stars-5"/);
   // Folded, only the header and the count show.
   const folded = renderToStaticMarkup(h(FilterPanel, { photos, infos, filters: NO_FILTERS, onChange: nothing, starsCompare: "atLeast", onStarsCompare: nothing, shown: 3, reading: null, open: false, onToggle: nothing, onRenameTag: nothing, onRemoveTag: nothing }));
@@ -35,7 +35,7 @@ test("the filters say how many photos pass, and count each tag", () => {
 test("Sort, Tags and a photo's marks render", () => {
   const sort = renderToStaticMarkup(h(SortSection, { sort: DEFAULT_SORT, onSort: nothing, onWay: nothing, grouping: DEFAULT_GROUPING, onGroup: nothing, onGroupWay: nothing, severalFolders: false, open: true, onToggle: nothing }));
   assert.match(sort, /data-check="sort-by"/);
-  const tags = renderToStaticMarkup(h(TagsSection, { photos: photos.slice(0, 2), folderTags: ["Family", "Travel|Japan"], onAdd: nothing, onRemove: nothing, open: true, onToggle: nothing }));
+  const tags = renderToStaticMarkup(h(TagsSection, { photos: photos.slice(0, 2), folderTags: ["Family", "Travel > Japan"], onAdd: nothing, onRemove: nothing, open: true, onToggle: nothing }));
   assert.match(tags, /1 of 2/);
   assert.match(tags, /Add tags to 2 photos/);
   const marks = renderToStaticMarkup(h(RatingMarks, { rating: photos[0].rating }));

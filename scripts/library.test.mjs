@@ -7,14 +7,14 @@ import { register } from "node:module";
 register("./extensionless.mjs", import.meta.url);
 const { DEFAULT_GROUPING, DEFAULT_SORT, NO_FILTERS, facetValues, FACETS, fileType, groupPhotos, matches, sortPhotos } = await import("../dist/library/index.js");
 
-const photo = (name, pick, stars, label, tags = [], companion = null) => ({ name, folder: "/shots", rating: { pick, stars, label }, companion, tags });
+const photo = (name, pick, stars, label, tags = [], companion = null) => ({ name, folder: "", rating: { pick, stars, label }, companion, tags });
 const info = (capturedAt, iso, lens = "FE 35mm F1.8") => ({ // capturedAt as "YYYY-MM-DD HH:MM:SS"
   make: "Sony", model: "ILCE-7M3", lens, capturedAt, capturedMs: null, iso, shutterSeconds: 1 / 200, aperture: 1.8, focalLengthMm: 35, width: 6000, height: 4000,
 });
 const photos = [
-  photo("a.ARW", "picked", 4, "red", ["Travel|Japan"], "a.JPG"),
+  photo("a.ARW", "picked", 4, "red", ["Travel > Japan"], "a.JPG"),
   photo("b.ARW", "rejected", 1, "none"),
-  photo("c.ARW", "unpicked", 5, "green", ["Travel|Japan", "Family"]),
+  photo("c.ARW", "unpicked", 5, "green", ["Travel > Japan", "Family"]),
 ];
 const infos = [info("2024-03-26 10:15:00", 100), info("2024-03-25 09:00:00", 6400, "FE 85mm F1.8"), null];
 
@@ -32,7 +32,7 @@ test("a photo passes the pick, stars and label it's filtered by, and one not yet
 test("the tags' facet counts each tag, and the file type names the JPEG beside a RAW file", () => {
   const tags = facetValues(photos, infos, NO_FILTERS, FACETS.tags);
   const counts = Object.fromEntries(tags.map((v) => [v.value, v.count]));
-  assert.equal(counts["Travel|Japan"], 2);
+  assert.equal(counts["Travel > Japan"], 2);
   assert.equal(counts["Family"], 1);
   assert.equal(fileType(photos[0]), "ARW + JPG");
 });
