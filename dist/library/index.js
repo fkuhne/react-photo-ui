@@ -20,5 +20,8 @@ export { PARTS, READY, dateIn, extensionOf, namesFor, parse, stemOf, whenOf } fr
 // The window's frame, as PhotoMatch's (plan step 5.6): a side panel's edge, the panels' widths, and
 // the open folder's path at the window's foot.
 export { Splitter } from "./Splitter";
+export { BURST_GAP_MAX_MS, BURST_GAP_MIN_MS, DEFAULT_BURST_GAP_MS, closeRuns, coverOf, findBursts, gather, joins, runsOf } from "./bursts";
+export { KeysPanel } from "./KeysPanel";
+export { WelcomePanel } from "./WelcomePanel";
 export { FolderPath } from "./FolderPath";
 export { GRID_LEAST, PANEL_WIDTHS, layOut, withinLimits } from "./panels";

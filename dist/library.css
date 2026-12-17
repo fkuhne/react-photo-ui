@@ -689,3 +689,154 @@
   white-space: nowrap;
   color: var(--pu-color-text);
 }
+
+/* Help → Keyboard Shortcuts and the welcome (plan step 5.8): PhotoMatch's rules for them, from its
+   App.css at 31ff2ae: Settings' layout, the sections down the left, one shown at a time; each key a
+   short name, a dimmer note under it where needed. Their frames carry pu-library, as Rename's. */
+.settings-panel:where(.pu-library) {
+  display: grid;
+  grid-template-columns: calc(190px * var(--pu-text-scale, 1)) 1fr;
+  width: min(calc(820px * var(--pu-text-scale, 1)), 92vw);
+  height: min(calc(540px * var(--pu-text-scale, 1)), 86vh);
+  /* Not the dialog's `flex: 1`: in a box of no set height, Chromium, WebView2's engine, takes its
+     0% basis for the content's height and ignores `height` (PhotoMatch, on the owner's PC). */
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+.settings-panel.shortcuts-panel:where(.pu-library) {
+  height: min(calc(600px * var(--pu-text-scale, 1)), 88vh);
+}
+
+:where(.pu-library) .settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pu-space-2);
+  padding: var(--pu-space-20) var(--pu-space-12);
+  border-right: 1px solid var(--pu-color-line);
+  background: var(--pu-color-canvas);
+}
+
+:where(.pu-library) .settings-nav h2 {
+  margin: 0 var(--pu-space-8) var(--pu-space-12);
+  font-size: var(--pu-font-size-heading);
+}
+
+:where(.pu-library) .settings-tab {
+  min-height: var(--pu-size-control-large);
+  padding: 0 var(--pu-space-10);
+  border: 0;
+  border-radius: var(--pu-radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+:where(.pu-library) .settings-tab:hover {
+  background: var(--pu-color-control);
+}
+
+/* The section shown, the accent softly, as the canvas draws it. */
+:where(.pu-library) .settings-tab[aria-selected="true"] {
+  background: var(--pu-color-selected);
+  color: var(--pu-color-text);
+}
+
+:where(.pu-library) .settings-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--pu-space-20) var(--pu-space-24);
+}
+
+:where(.pu-library) .settings-body h3 {
+  margin: 0 0 var(--pu-space-16);
+  font-size: var(--pu-font-size-heading);
+}
+
+:where(.pu-library) .settings-page {
+  flex: 1;
+  overflow-y: auto;
+}
+
+:where(.pu-library) .settings-body footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--pu-space-12);
+}
+
+:where(.pu-library) kbd {
+  padding: 0 var(--pu-space-4);
+  border: 1px solid var(--pu-color-edge);
+  border-radius: var(--pu-radius-control);
+  background: var(--pu-color-field);
+  color: var(--pu-color-text-quiet);
+  font: var(--pu-font-size-caption) ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: nowrap;
+}
+
+:where(.pu-library) .keys-intro {
+  margin: 0 0 var(--pu-space-12);
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-text);
+}
+
+:where(.pu-library) .keys {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: calc(var(--pu-space-8) * var(--pu-text-scale, 1)) var(--pu-space-16);
+  align-items: baseline;
+  margin: 0;
+  font-size: var(--pu-font-size-text);
+}
+
+:where(.pu-library) .keys-row {
+  display: contents;
+}
+
+:where(.pu-library) .keys dt,
+:where(.pu-library) .keys dd {
+  margin: 0;
+}
+
+:where(.pu-library) .keys-note {
+  display: block;
+  margin-top: var(--pu-space-2);
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-text);
+  line-height: 1.35;
+}
+
+.welcome-panel:where(.pu-library) {
+  width: min(calc(520px * var(--pu-text-scale, 1)), 90vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.welcome-panel:where(.pu-library) h2 {
+  font-size: var(--pu-font-size-display);
+}
+
+.welcome-panel:where(.pu-library) h3 {
+  margin: var(--pu-space-12) 0 var(--pu-space-2);
+  font-size: var(--pu-font-size-title);
+}
+
+.welcome-panel:where(.pu-library) p {
+  margin: 0;
+  color: var(--pu-color-text);
+}
+
+.welcome-panel:where(.pu-library) .welcome-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pu-space-12);
+  margin-top: var(--pu-space-20);
+  color: var(--pu-color-text-quiet);
+  font-size: var(--pu-font-size-text);
+}

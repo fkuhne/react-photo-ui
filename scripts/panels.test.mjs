@@ -106,3 +106,31 @@ test("the window's frame: the panels' widths as the window narrows, a panel's ed
   const path = renderToStaticMarkup(h(FolderPath, { path: "/Users/a/Pictures/Lisbon" }));
   assert.match(path, /title="\/Users\/a\/Pictures\/Lisbon"/);
 });
+
+test("bursts, as PhotoMatch finds them: one camera's frames within the gap, together and closed to their cover", () => {
+  const { findBursts, gather, runsOf, closeRuns, coverOf, DEFAULT_BURST_GAP_MS } = ui;
+  const entry = (name, pick = "unpicked", stars = 0) => ({ name, folder: "", rating: { pick, stars, label: "none" }, companion: null, tags: [] });
+  const info = (at, ms, extra = {}) => ({ make: "Sony", model: "ILCE-7M3", lens: "", capturedAt: at, capturedMs: ms, iso: 100, shutterSeconds: 0.001, aperture: 2.8, focalLengthMm: 50, width: 6000, height: 4000, serial: "1", drive: "continuous", ...extra });
+  const shots = [entry("a.ARW"), entry("b.ARW", "unpicked", 3), entry("c.ARW", "picked"), entry("d.ARW"), entry("e.ARW")];
+  const infos = [
+    info("2026-12-17 10:00:00", 100),
+    info("2026-12-17 10:00:00", 400),
+    info("2026-12-17 10:00:00", 900),
+    // Five seconds on: a frame of its own.
+    info("2026-12-17 10:00:05", 0),
+    // A second body of the same model, at the same time: no burst with the first's.
+    info("2026-12-17 10:00:00", 500, { serial: "2" }),
+  ];
+  const bursts = findBursts(shots, infos, DEFAULT_BURST_GAP_MS);
+  assert.deepEqual(bursts.get(0), [0, 1, 2]);
+  assert.equal(bursts.has(3), false);
+  assert.equal(bursts.has(4), false);
+  // Gathered where the first comes, the picked frame its cover, closed to it.
+  const order = gather([3, 1, 4, 0, 2], bursts);
+  assert.deepEqual(order, [3, 1, 0, 2, 4]);
+  assert.equal(coverOf([0, 1, 2], shots), 2);
+  const runs = runsOf([order], bursts, shots);
+  assert.equal(runs.length, 1);
+  assert.deepEqual(closeRuns(order, runs, new Set()), [3, 2, 4]);
+  assert.deepEqual(closeRuns(order, runs, new Set([0])), order);
+});

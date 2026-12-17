@@ -226,6 +226,18 @@ On 2026-12-17, for PhotoDev: the owner asked to resize its strip of photos under
 - **`scripts/panels.test.mjs`:** the frame's test renders the bottom edge too: its orientation, its place 4 points under the line, and its tip.
 - **The checks:** `npm run check` passes, and `npm test`, 18 tests, passes. `npm run make`: `dist/` 265,441 bytes, 79,571 gzipped. The edge wasn't dragged on screen here; PhotoDev's self-check drags it.
 
+## Step 5.8: bursts and the help panels
+
+On 2026-12-17, for PhotoDev's plan step 2.13d. The owner picked "photo-ui, shared" for PhotoMatch's bursts model and its Keys panel, so that both apps share them, by record 0014's rules.
+- **`src/library/bursts.ts`:** PhotoMatch's at `31ff2ae`, unchanged but for its import. It finds one camera's frames, in one folder and one file type, each within a gap of the one before. The milliseconds decide where both frames have them; otherwise the camera's continuous drive mode does. It also gathers each burst's frames in the grid's order, picks the cover a closed burst shows, and lists the runs.
+- **`src/library/types.ts`:** `PhotoInfo` gains `serial` and `drive`, both optional, as PhotoMatch's own type has them.
+- **`src/library/KeysPanel.tsx`:** PhotoMatch's layout for Help → Keyboard Shortcuts. The sections go down the left, and ↑ and ↓ move between them. Each app gives its own keys as `sections`, so PhotoMatch's own list stays in PhotoMatch.
+- **`src/library/WelcomePanel.tsx`:** the welcome's frame: its dialog, its title, and its foot with the Close button. Each app's words are its children.
+- **`library.css`:** PhotoMatch's rules for those panels, from its `App.css`: Settings' layout, `kbd`, the keys' rows and notes, and the welcome's. The frames carry `pu-library`, as Rename's does.
+- **The site:** the Library panels page opens both panels.
+- **`scripts/panels.test.mjs`:** 1 test. It finds the bursts of five made-up frames: three that join, one five seconds on, and one from a second body of the same model. It also checks they're gathered, closed to their picked cover, and opened.
+- **The checks:** `npm run check` passes, and `npm test`, 19 tests, passes. `npm run make`: `dist/` 283,783 bytes, 86,204 gzipped. The panels weren't opened on screen here; PhotoDev's self-check opens them.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

@@ -13,5 +13,8 @@ export { TagsEditor, TagsSection } from "./TagsPanel";
 export { RenamePanel, type RenamedPhoto } from "./RenamePanel";
 export { PARTS, READY, dateIn, extensionOf, namesFor, parse, stemOf, whenOf, type Part, type When } from "./naming";
 export { Splitter } from "./Splitter";
+export { BURST_GAP_MAX_MS, BURST_GAP_MIN_MS, DEFAULT_BURST_GAP_MS, closeRuns, coverOf, findBursts, gather, joins, runsOf, type Bursts, type Run } from "./bursts";
+export { KeysPanel, type Key, type KeySection } from "./KeysPanel";
+export { WelcomePanel } from "./WelcomePanel";
 export { FolderPath } from "./FolderPath";
 export { GRID_LEAST, PANEL_WIDTHS, layOut, withinLimits, type PanelName, type PanelWish } from "./panels";

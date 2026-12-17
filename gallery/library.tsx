@@ -8,6 +8,7 @@ import {
   FilterPanel,
   FolderPath,
   FoldersPanel,
+  KeysPanel,
   LabelDot,
   matches,
   NO_FILTERS,
@@ -17,7 +18,9 @@ import {
   SortSection,
   Splitter,
   TagsSection,
+  WelcomePanel,
   type FolderNode,
+  type KeySection,
   type Grouping,
   type Label,
   type PhotoEntry,
@@ -150,6 +153,53 @@ function MarksExample() {
 }
 
 /** File → Rename… on three made-up photos: "Paris_002" is a file's already, as the app would say. */
+const KEY_SECTIONS: KeySection[] = [
+  {
+    id: "rating",
+    name: "Rating",
+    keys: [
+      { keys: "P", what: "Pick" },
+      { keys: "X", what: "Reject" },
+      { keys: "1 – 5", what: "Stars" },
+      { keys: "Caps Lock", what: "Auto advance while it's on", note: "The next photo after a pick, a reject, stars or a label" },
+    ],
+  },
+  {
+    id: "window",
+    name: "Window",
+    intro: "Each app gives its own keys; the panel lays them out.",
+    keys: [
+      { keys: "\\", what: "Show or hide the Tools panel" },
+      { keys: "?", what: "These keys" },
+    ],
+  },
+];
+
+function HelpExample() {
+  const [shown, setShown] = useState<"keys" | "welcome" | null>(null);
+  return (
+    <div style={{ display: "flex", gap: "var(--pu-space-12)" }}>
+      <Button onPress={() => setShown("keys")}>Keyboard shortcuts…</Button>
+      <Button onPress={() => setShown("welcome")}>Welcome…</Button>
+      {shown === "keys" && <KeysPanel sections={KEY_SECTIONS} onClose={() => setShown(null)} />}
+      {shown === "welcome" && (
+        <WelcomePanel title="Welcome to the app" foot="Open this again from Help → Getting Started." onClose={() => setShown(null)}>
+          <section>
+            <h3>Open a folder</h3>
+            <p>Choose File → Open Folder…, and every photo in it and its subfolders shows.</p>
+          </section>
+          <section>
+            <h3>Rate with the keys</h3>
+            <p>
+              <kbd>P</kbd> picks, <kbd>X</kbd> rejects, <kbd>1</kbd> to <kbd>5</kbd> give stars. Press <kbd>?</kbd> for every key.
+            </p>
+          </section>
+        </WelcomePanel>
+      )}
+    </div>
+  );
+}
+
 function RenameExample() {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState("");
@@ -256,6 +306,9 @@ export function LibraryPanels() {
       <h2>File → Rename…</h2>
       <p>One photo by a name typed, or many by a pattern of text and parts, each photo's name before and after as the app checks them, before anything moves. Here the second name is a file's already.</p>
       <RenameExample />
+      <h2>Help: the keys and the welcome</h2>
+      <p>Help → Keyboard Shortcuts, each app's keys in sections down the left, ↑ and ↓ between them; and the welcome's frame, around each app's own words.</p>
+      <HelpExample />
       <h2>The window's frame</h2>
       <p>A side panel's edge, dragged to resize it, a double click for its usual width, ← and → from the keyboard; and the open folder at the window's foot, as much of its path's end as fits.</p>
       <InThemes>

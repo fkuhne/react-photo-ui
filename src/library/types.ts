@@ -50,6 +50,12 @@ export interface PhotoInfo {
   capturedAt: string | null;
   /** Its milliseconds, for bursts. */
   capturedMs: number | null;
+  /** The camera body's serial number, to tell two bodies of one model apart in bursts; empty or
+   * left out where none is recorded (plan step 5.8). */
+  serial?: string;
+  /** How the shutter was released, where the file says, for bursts; left out where an app doesn't
+   * read it. */
+  drive?: "single" | "continuous" | null;
   iso: number;
   shutterSeconds: number;
   aperture: number;
