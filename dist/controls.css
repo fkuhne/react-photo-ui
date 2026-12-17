@@ -256,6 +256,27 @@
   color: var(--pu-color-text);
 }
 
+/* A panel's button (plan step 5.4), PhotoMatch's: a window drawn, its panel's part filled while the
+   panel shows; no edge, as a bar's. */
+.pu-panel-button {
+  min-height: 0;
+  padding: var(--pu-space-2) var(--pu-space-4);
+  border: 0;
+}
+
+.pu-panel-button svg {
+  width: calc(18px * var(--pu-text-scale, 1));
+  height: calc(14px * var(--pu-text-scale, 1));
+}
+
+.pu-panel-button-part {
+  fill: none;
+}
+
+.pu-panel-button[data-selected] .pu-panel-button-part {
+  fill: currentColor;
+}
+
 .pu-toggle--quiet {
   border-color: transparent;
   background: transparent;

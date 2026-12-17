@@ -181,6 +181,17 @@ On 2026-12-17, in PhotoDev's plan step 2.13b, its record 0043, at `142b983`:
 - **Its checks:** the folder self-check tags a photo through the panels' calls, finds the tag in its chips and the Filters' Tags, renames it across the folder, and undoes both; the grid groups by folder.
 - **Put right on the way,** at `142b983`: `types.ts` said an entry's `folder` was in full and its tags' levels were joined by `|`. PhotoMatch's own comments, at `342e5af`, say the folder is relative to the folder opened, and the levels are joined by ` > `. The tests' and the site's made-up photos follow.
 
+## Step 5.4: a panel's button
+
+On 2026-12-17, for PhotoDev: the owner asked for "an icon doing the same for the photo strip" as the panels' own.
+- **`src/PanelButton.tsx`:** PhotoMatch's `PanelButton.tsx` at `342e5af`, on the design system's quiet toggle. A window drawn in 18 × 14, the panel's part filled while it shows; the tooltip "Hide" or "Show", the panel's name, and its key.
+  - **New here:** `side` takes `"bottom"`, a band along the window's foot, for a strip of photos.
+  - **`check`** puts an app's `data-check` on it.
+- **`controls.css`:** PhotoMatch's rules for it, `.pu-panel-button`: no edge, small padding, the part filled while `data-selected`.
+- **The site's Panels page:** the three, each showing and hiding its own, in each theme.
+- **`scripts/panels.test.mjs`:** 1 test: pressed while shown, its `data-check`, the bottom band and the left line where they belong.
+- **The checks:** `npm run check` passes, and `npm test`, 16 tests, passes. `npm run make`: `dist/` 229,140 bytes, 66,484 gzipped.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

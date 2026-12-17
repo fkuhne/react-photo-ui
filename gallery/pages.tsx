@@ -2,7 +2,7 @@
 // built in phase 2 or still to come. Each reads the built tokens, contrast and icons, so that it shows what the package holds.
 import { useState, type ReactNode } from "react";
 import { ListBox, ListBoxItem, type Key } from "react-aria-components";
-import { Button, Checkbox, PopoverContainer, ComboBox, Dialog, DialogTitle, Field, ICON_NAMES, Icon, LUCIDE_VERSION, PHOTO_UI_VERSION, Properties, Property, Section, Segmented, Select, Slider, Switch, Tags, ToggleButton, type IconName } from "../src";
+import { Button, Checkbox, PanelButton, PopoverContainer, ComboBox, Dialog, DialogTitle, Field, ICON_NAMES, Icon, LUCIDE_VERSION, PHOTO_UI_VERSION, Properties, Property, Section, Segmented, Select, Slider, Switch, Tags, ToggleButton, type IconName } from "../src";
 import tokenTable from "../dist/tokens.json";
 import contrastTable from "../dist/contrast.json";
 
@@ -617,6 +617,18 @@ function TreeRowsExample() {
   );
 }
 
+/** The three panels' buttons, each showing and hiding its own. */
+function PanelButtonsExample() {
+  const [shown, setShown] = useState({ left: true, bottom: true, right: false });
+  return (
+    <Row>
+      <PanelButton name="Library Panel" side="left" shown={shown.left} keyName="⇧\\" onToggle={() => setShown((s) => ({ ...s, left: !s.left }))} />
+      <PanelButton name="Filmstrip" side="bottom" shown={shown.bottom} keyName="F6" onToggle={() => setShown((s) => ({ ...s, bottom: !s.bottom }))} />
+      <PanelButton name="Tools Panel" side="right" shown={shown.right} keyName="\\" onToggle={() => setShown((s) => ({ ...s, right: !s.right }))} />
+    </Row>
+  );
+}
+
 function SectionsExample() {
   return (
     <div style={{ width: 280 }}>
@@ -669,6 +681,11 @@ export function Panels() {
       <h2>Tags</h2>
       <InThemes>
         <TagsExample />
+      </InThemes>
+      <h2>A panel's button</h2>
+      <p>At the end of a bar, on its panel's side: a window, the panel's part filled while it shows; the tooltip says what a click does, and its key.</p>
+      <InThemes>
+        <PanelButtonsExample />
       </InThemes>
       <h2>A tree's rows</h2>
       <InThemes>

@@ -95,3 +95,7 @@ From the owner on 2026-12-15, in PhotoDev's work, asked whether the panels both 
 - [x] 5.3 PhotoDev takes them, in place of its copies (its plan step 2.13b); PhotoMatch moves to them in its own work.
 
   Done on 2026-12-17 for PhotoDev, at `142b983`: its seven copies deleted, Sort with Group By, Tags and Filters in its side panel inside `pu-library`, its folder self-check tagging, renaming and undoing through them. See [`docs/package.md`](../docs/package.md#step-53-photodev-takes-them). PhotoMatch's move is its own work, and record 0014's one assumption waits for it.
+- [x] 5.4 A panel's button: PhotoMatch's, a window drawn with the panel's part filled while it shows, on the left or the right, and on the bottom, new, for PhotoDev's strip of photos, which the owner asked to close on 2026-12-17.
+
+  Done on 2026-12-17: `PanelButton`, its styles in `controls.css`, on the site's Panels page, 1 test. See [`docs/package.md`](../docs/package.md#step-54-a-panels-button).
+- [ ] 5.5 The rename panel: PhotoMatch's File → Rename…, one photo by its name or many by a pattern, the app checking the names; for PhotoDev's plan step 2.13c (its record 0044). *Design choices.*

@@ -26,6 +26,7 @@ export {
   type ToggleButtonProps,
 } from "./Choices";
 export { Dialog, DialogTitle, type DialogProps } from "./Dialog";
+export { PanelButton, type PanelButtonProps, type PanelSide } from "./PanelButton";
 export { Field, type FieldProps } from "./Field";
 export { ComboBox, type ComboBoxItem, type ComboBoxProps } from "./ComboBox";
 export { Tags, type TagItem, type TagsProps } from "./Tags";

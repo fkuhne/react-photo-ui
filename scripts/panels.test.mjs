@@ -10,7 +10,7 @@ register("./extensionless.mjs", import.meta.url);
 const { createElement: h } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
 const ui = await import("../dist/index.js");
-const { DEFAULT_GROUPING, DEFAULT_SORT, NO_FILTERS, FilterPanel, FoldersPanel, RatingMarks, SortSection, TagsSection } = ui;
+const { DEFAULT_GROUPING, DEFAULT_SORT, NO_FILTERS, FilterPanel, FoldersPanel, PanelButton, RatingMarks, SortSection, TagsSection } = ui;
 
 const photo = (name, pick, stars, label, tags = []) => ({ name, folder: "", rating: { pick, stars, label }, companion: null, tags });
 const photos = [photo("a.ARW", "picked", 4, "red", ["Travel > Japan"]), photo("b.ARW", "rejected", 1, "none"), photo("c.ARW", "unpicked", 5, "green", ["Travel > Japan", "Family"])];
@@ -57,4 +57,15 @@ test("the folders' tree shows the folders added, and reads subfolders through th
   assert.deepEqual(asked, []);
   const empty = renderToStaticMarkup(h(FoldersPanel, { id: "folders", side: "right", roots: [], chain: [], counts: {}, onOpen: nothing, onAdd: nothing, onMenu: nothing, loadSubfolders }));
   assert.match(empty, /folders-empty/);
+});
+
+test("a panel's button is pressed while its panel shows, its part drawn on its side", () => {
+  const strip = renderToStaticMarkup(h(PanelButton, { name: "Filmstrip", side: "bottom", shown: true, keyName: "F6", onToggle: nothing, check: "strip-button" }));
+  assert.match(strip, /aria-pressed="true"/);
+  assert.match(strip, /data-check="strip-button"/);
+  assert.match(strip, /pu-panel-button--bottom/);
+  assert.match(strip, /<rect class="pu-panel-button-part" x="1.5" y="8.5" width="15" height="4"/);
+  const left = renderToStaticMarkup(h(PanelButton, { name: "Library Panel", side: "left", shown: false, onToggle: nothing }));
+  assert.match(left, /aria-pressed="false"/);
+  assert.match(left, /<line x1="7" y1="1" x2="7" y2="13"/);
 });
