@@ -645,3 +645,32 @@
   display: inline-flex;
   gap: var(--pu-space-8);
 }
+
+/* The window's frame, as PhotoMatch's (plan step 5.6): its App.css at 31ff2ae.
+   A side panel's edge (its plan step 2.66, record 0052): an 8-point band over the thin line between
+   it and the photos, which the pointer drags. */
+:where(.pu-library) .splitter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 6;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+:where(.pu-library) .splitter:hover,
+:where(.pu-library) .splitter:focus-visible {
+  background: linear-gradient(to right, transparent 3px, var(--pu-color-accent) 3px, var(--pu-color-accent) 5px, transparent 5px);
+  outline: none;
+}
+
+/* The open folder at the window's foot (its plan step 2.39): as much of the path's end as fits. */
+:where(.pu-library) .folder-path {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pu-color-text);
+}

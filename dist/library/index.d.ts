@@ -12,3 +12,6 @@ export { PanelSection, SortSection } from "./SidePanel";
 export { TagsEditor, TagsSection } from "./TagsPanel";
 export { RenamePanel, type RenamedPhoto } from "./RenamePanel";
 export { PARTS, READY, dateIn, extensionOf, namesFor, parse, stemOf, whenOf, type Part, type When } from "./naming";
+export { Splitter } from "./Splitter";
+export { FolderPath } from "./FolderPath";
+export { GRID_LEAST, PANEL_WIDTHS, layOut, withinLimits, type PanelName, type PanelWish } from "./panels";

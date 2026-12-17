@@ -206,6 +206,17 @@ On 2026-12-17, for PhotoDev's plan step 2.13c. Record 0014's rules settled its c
 - **`scripts/panels.test.mjs`:** 1 test of the names: a part not known, a brace left open, the date from the capture time or the file's, the sequence padded.
 - **The checks:** `npm run check` passes, and `npm test`, 17 tests, passes. `npm run make`: `dist/` 252,585 bytes, 74,394 gzipped. The dialog wasn't looked at on screen here; PhotoDev's self-check opens it.
 
+## Step 5.6: the window's frame
+
+On 2026-12-17, for PhotoDev's plan step 2.13e: the owner asked that PhotoDev's library look and work as PhotoMatch's, its panels and the bar at the window's foot included. Record 0014's rules settled the choices: PhotoMatch's code, unchanged.
+- **`src/library/Splitter.tsx`:** PhotoMatch's at `31ff2ae`. A side panel's edge, an 8-point band over the line, dragged to resize the panel, one layout a frame; a double click for the usual width; ←, →, Home, End and Enter from the keyboard, as W3C's window splitter.
+- **`src/library/panels.ts`:** PhotoMatch's. Each panel's least, most and usual width, and `layOut`, which narrows both panels as the window does, then hides the one that gives way, the photos keeping 320 points.
+- **`src/library/FolderPath.tsx`:** PhotoMatch's. As much of the open folder's path's end as fits, cut at a folder's edge, the whole path on hover.
+- **`library.css`:** PhotoMatch's `.splitter` and `.folder-path`, inside `pu-library`. `.folder-path` gains `white-space: nowrap`, which PhotoMatch's bar gave it.
+- **The site:** the Library panels page shows a panel with its edge, and a bar with a long path.
+- **`scripts/panels.test.mjs`:** 1 test: the widths as the window narrows, the edge's place and values, the path's title.
+- **The checks:** `npm run check` passes, and `npm test`, 18 tests, passes. `npm run make`: `dist/` 264,407 bytes, 79,283 gzipped. The edge wasn't dragged on screen here; PhotoDev's self-check drags it.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

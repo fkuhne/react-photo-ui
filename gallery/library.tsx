@@ -6,6 +6,7 @@ import {
   DEFAULT_GROUPING,
   DEFAULT_SORT,
   FilterPanel,
+  FolderPath,
   FoldersPanel,
   LabelDot,
   matches,
@@ -14,6 +15,7 @@ import {
   RatingMarks,
   RenamePanel,
   SortSection,
+  Splitter,
   TagsSection,
   type FolderNode,
   type Grouping,
@@ -178,6 +180,36 @@ function RenameExample() {
   );
 }
 
+function FrameExample() {
+  const [width, setWidth] = useState(220);
+  const least = 160;
+  const most = 320;
+  return (
+    <div style={{ position: "relative", display: "grid", gridTemplateColumns: `${width}px minmax(0, 1fr)`, gridTemplateRows: "120px auto", border: "1px solid var(--pu-color-line)" }}>
+      <aside id="frame-panel" style={{ background: "var(--pu-color-panel)", borderRight: "1px solid var(--pu-color-line)", padding: "var(--pu-space-8)" }}>
+        Panel, {width} points
+      </aside>
+      <div />
+      <Splitter
+        name="Library panel"
+        side="left"
+        at={width}
+        least={least}
+        most={most}
+        controls="frame-panel"
+        check="frame-edge"
+        onResize={(w) => setWidth(Math.round(Math.min(most, Math.max(least, w))))}
+        onReset={() => setWidth(220)}
+        onHide={() => setWidth(least)}
+      />
+      <footer style={{ gridColumn: "1 / -1", display: "flex", gap: "var(--pu-space-6)", padding: "var(--pu-space-4) var(--pu-space-12)", background: "var(--pu-color-panel)", borderTop: "1px solid var(--pu-color-line)", fontSize: "var(--pu-font-size-caption)", color: "var(--pu-color-text-quiet)", minWidth: 0 }}>
+        <span>Folder</span>
+        <FolderPath path="/Users/photographer/Pictures/2026/Portugal/Lisbon/Day 2 – Alfama" />
+      </footer>
+    </div>
+  );
+}
+
 export function LibraryPanels() {
   return (
     <Page
@@ -196,6 +228,11 @@ export function LibraryPanels() {
       <h2>File → Rename…</h2>
       <p>One photo by a name typed, or many by a pattern of text and parts, each photo's name before and after as the app checks them, before anything moves. Here the second name is a file's already.</p>
       <RenameExample />
+      <h2>The window's frame</h2>
+      <p>A side panel's edge, dragged to resize it, a double click for its usual width, ← and → from the keyboard; and the open folder at the window's foot, as much of its path's end as fits.</p>
+      <InThemes>
+        <FrameExample />
+      </InThemes>
       <h2>Using them</h2>
       <p>
         Load <code>photo-ui/library.css</code> after the tokens and the controls, and put the class <code>pu-library</code> on the view that holds the

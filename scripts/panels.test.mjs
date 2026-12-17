@@ -83,3 +83,21 @@ test("rename's names: a pattern's parts in any case, the date from the capture t
   assert.deepEqual(names, ["20261124_DSC1_009", "20250102_DSC2_010", "_IMG_011"]);
   assert.equal(stemOf("DSC1.ARW") + extensionOf("DSC1.ARW"), "DSC1.ARW");
 });
+
+test("the window's frame: the panels' widths as the window narrows, a panel's edge, and the folder's path", () => {
+  const { layOut, withinLimits, PANEL_WIDTHS, GRID_LEAST, Splitter, FolderPath } = ui;
+  const both = { folders: { shown: true, width: 270 }, tools: { shown: true, width: 270 } };
+  assert.deepEqual(layOut(1400, 1, both, "folders"), { folders: 270, tools: 270 });
+  // Too narrow for both at their least beside the photos: the one that gives way hides.
+  assert.deepEqual(layOut(700, 1, both, "folders"), { folders: 0, tools: 270 });
+  // Both fit at their least: each gives up its share.
+  const shared = layOut(GRID_LEAST + 500, 1, both, "folders");
+  assert.equal(shared.folders + shared.tools, 500);
+  assert.equal(withinLimits("tools", 9999), PANEL_WIDTHS.tools.most);
+  const edge = renderToStaticMarkup(h(Splitter, { name: "Library panel", side: "left", at: 270, least: 240, most: 480, controls: "folders-panel", check: "folders-edge", onResize: nothing, onReset: nothing, onHide: nothing }));
+  assert.match(edge, /role="separator"/);
+  assert.match(edge, /aria-valuenow="270"/);
+  assert.match(edge, /left:266px/);
+  const path = renderToStaticMarkup(h(FolderPath, { path: "/Users/a/Pictures/Lisbon" }));
+  assert.match(path, /title="\/Users\/a\/Pictures\/Lisbon"/);
+});

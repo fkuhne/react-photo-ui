@@ -32,3 +32,9 @@ export { TagsEditor, TagsSection } from "./TagsPanel";
 // File → Rename… (plan step 5.5).
 export { RenamePanel, type RenamedPhoto } from "./RenamePanel";
 export { PARTS, READY, dateIn, extensionOf, namesFor, parse, stemOf, whenOf, type Part, type When } from "./naming";
+
+// The window's frame, as PhotoMatch's (plan step 5.6): a side panel's edge, the panels' widths, and
+// the open folder's path at the window's foot.
+export { Splitter } from "./Splitter";
+export { FolderPath } from "./FolderPath";
+export { GRID_LEAST, PANEL_WIDTHS, layOut, withinLimits, type PanelName, type PanelWish } from "./panels";
