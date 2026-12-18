@@ -71,8 +71,9 @@ Version 1 is done when PhotoMatch's controls are all the design system's: drawn 
 
 From the owner on 2026-11-27: "we should also expand the current design system to other components also, like sliders, color pickers, color sliders/spheres, I mean, the type of component that will be used in PhotoDev (a photo editor). but this is low priority, let's try get PhotoMatch done first, for its basic version". After version 1. *Design choices.*
 
-- [ ] 3.1 An editor's sliders: a value beside each, typed or dragged, a double click back to its default, fine steps with a key held.
-- [ ] 3.2 Colour: a picker, colour sliders, a colour area and wheel, and swatches, on React Aria's colour components (`ColorPicker`, `ColorSlider`, `ColorArea`, `ColorWheel`, `ColorField`, `ColorSwatch`, in 1.22.1).
+- [ ] 3.1 An editor's sliders: a value beside each, typed or dragged, a double click back to its default, fine steps with a key held. For PhotoDev's plan step 2.14, from the owner on 2026-12-15. [0015](decisions/0015-an-editor-s-slider-on-react-aria-s-its-value-typed-or-dragged-coloured-grooves-and-swatches-first.md): `EditSlider`, on React Aria's `Slider`; a click on the value to type it, a drag across it to move it; Option or Alt for fine moves.
+- [ ] 3.2 Colour, what PhotoDev shows: coloured grooves, such as Temp's and a colour's in the mixer, and swatches. [0015](decisions/0015-an-editor-s-slider-on-react-aria-s-its-value-typed-or-dragged-coloured-grooves-and-swatches-first.md): the groove a background the app gives; `Swatch`, any CSS colour, a token's too. The owner's pick of 2026-12-18, "What PhotoDev shows".
+- [ ] 3.3 Colour, the rest: a picker, a colour area and wheel, and colour fields, on React Aria's colour components (`ColorPicker`, `ColorArea`, `ColorWheel`, `ColorField`, `ColorSwatchPicker`, in 1.22.1), when an app needs them, such as for colour grading. Split from 3.2 on 2026-12-18 (record 0015).
 
 ## Phase 4: PhotoExif's controls
 

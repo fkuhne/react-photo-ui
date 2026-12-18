@@ -35,3 +35,4 @@ Don't rewrite a record to change its decision. Write a new record and mark the o
 | [0012](0012-an-app-s-tree-keeps-its-behaviour-the-design-system-draws-its-rows.md) | An app's tree keeps its behaviour; the design system draws its rows | Accepted | 2026-11-27 |
 | [0013](0013-a-panel-s-section-on-react-aria-s-disclosure-and-labelled-values-a-mixed-value-shown-as-such.md) | A panel's section on React Aria's Disclosure, and labelled values, a mixed value shown as such | Accepted | 2026-12-03 |
 | [0014](0014-the-library-s-panels-photomatch-s-code-the-apps-data-through-our-own-types.md) | The library's panels: PhotoMatch's code, the apps' data through our own types | Accepted | 2026-12-15 |
+| [0015](0015-an-editor-s-slider-on-react-aria-s-its-value-typed-or-dragged-coloured-grooves-and-swatches-first.md) | An editor's slider on React Aria's, its value typed or dragged; coloured grooves and swatches first | Proposed | 2026-12-18 |
