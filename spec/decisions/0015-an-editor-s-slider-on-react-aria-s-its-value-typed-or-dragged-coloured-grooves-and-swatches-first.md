@@ -1,6 +1,6 @@
 # 0015. An editor's slider on React Aria's, its value typed or dragged; coloured grooves and swatches first
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-18
 
 ## Context
@@ -57,7 +57,9 @@ The owner's picks on 2026-12-18, each the recommendation: "React Aria's", "Click
 - **A coloured groove:** the app gives it as a CSS background, Temp's gradient or one of a colour's. It's drawn 3 pixels high, without the fill.
 - **The keys:** React Aria's, as above.
 - **The value is a button:**
-  - **a click opens a field** to type in. Enter, or leaving the field, keeps what's typed; Esc drops it. The app reads the text with `parse`, so Temp's kelvin become its position; the value is then kept within the range and snapped to the step.
+  - **a click opens a field** to type in. Enter, or leaving the field, keeps what's typed; Esc drops it.
+    - **By default,** the first number in the text is read, kept within the range and snapped to the step.
+    - **An app's own `parse`** reads it instead, such as Temp's kelvin to its position. Its value is kept within the range only, since the steps may be coarser than what's typed: Temp's 1000 positions would turn a typed 5000 K into about 4996.
   - **A drag across the value moves it.** The groove's whole width is the slider's whole range.
 - **A double-click** on the name or the groove goes back to the default, through the app's `onReset`.
 - **Fine moves:** Option, or Alt on Windows, held while dragging the handle or the value, moves the value a tenth as far. It still snaps to the step, so it's for a finer touch, not for values between steps.
@@ -93,7 +95,7 @@ The owner's picks on 2026-12-18, each the recommendation: "React Aria's", "Click
 
 - [ ] Lightroom Classic types a value on a click on its number, moves it on a drag across the number, and moves finely with a key held, as this slider does. From memory; the owner can try it in Lightroom Classic 16.
 - [ ] On Windows, letting go of Alt after a fine drag doesn't open the window's menu bar. Not tried: the owner's Windows PC is where to see it.
-- [ ] A slider's change reaches PhotoDev's screen as fast as with the range input, about 18 ms at the median. PhotoDev's self-check measures it.
+- [ ] A slider's change reaches PhotoDev's screen as fast as with the range input, about 18 ms at the median. PhotoDev's self-check measures it, beside ten changes made straight to the app (its record 0051).
 
 ## Sources
 

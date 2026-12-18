@@ -245,6 +245,43 @@ On 2026-12-17, for PhotoDev's plan step 2.13g. The owner took PhotoDev's turn bu
 - **The site:** the Icons page lists them by itself.
 - **The checks:** `npm run check` passes, and `npm test`, 19 tests, passes, the icons' test counting 47. `npm run make`: `dist/` 284,745 bytes, 86,354 gzipped.
 
+## Steps 3.1 and 3.2: an editor's slider, coloured grooves and swatches
+
+On 2026-12-18, for PhotoDev's plan step 2.14, by record 0015, the owner's picks of that day: "React Aria's", "Click the number" and "What PhotoDev shows".
+- **`src/EditSlider.tsx`:** `EditSlider`, on React Aria's `Slider`.
+  - **The look:** the name on the left, the value on the right, and a 2-pixel groove under them, with a 14-pixel ring for the handle and a fill from the slider's zero. The zero is the middle for a slider that goes both ways, the left end for one that starts at nothing, or a value the app gives.
+  - **A coloured groove:** `track`, a CSS background, in place of the fill.
+  - **The keys:** React Aria's. An arrow moves a step; Shift with an arrow, or Page Up and Page Down, a tenth of the range; Home and End go to the ends.
+  - **Its own:**
+    - the value is a button: a click opens a field to type in, and a drag across it moves the value;
+    - a double-click on the name or the groove calls `onReset`;
+    - Option, or Alt, held while dragging the handle or the value, moves it a tenth as far.
+  - **Typed values:** by default, the first number in the text is read, with a minus sign or a decimal comma, kept within the range and snapped to the step. An app's own `parse`, such as Temp's kelvin to its position, is kept within the range only.
+  - **Exported with it:** `stepValue` and `typedNumber`, which it uses.
+- **`src/Swatch.tsx`:** `Swatch`, a dot or a small square of any CSS colour, a token's too. It's hidden from screen readers beside a name that says the colour; given `name`, it's read alone.
+- **`controls.css`:** `pu-edit-slider…` and `pu-swatch`, from the tokens. The track is inset by half the handle, so that the handle stays whole at either end. A fill from the left end starts at the groove's own end, 7 px before the track's: the site's first drawing showed Sharpening's fill starting short of it.
+- **What React Aria does with Option,** read in its 1.22.1 code (`useSliderThumb.mjs`, `useSlider.mjs`, `useMove.mjs`): a press on the groove with Option, Ctrl or ⌘ held is ignored, so it doesn't jump the handle. A drag of the handle that starts with Option held still moves.
+- **The site:** an Editing section. Its "Sliders and swatches" page shows Exposure, Contrast and Highlights; Temp and Tint coloured; a colour's hue and luminance with its swatch; a turned-off slider; and swatches, in each palette. The colour picker is listed as planned, in step 3.3.
+- **`scripts/editing.test.mjs`:** 4 tests:
+  - the steps and their decimals;
+  - a typed text read;
+  - the slider's name, its value as a button, and its fill from the middle, from the left end and from a zero given;
+  - a coloured groove without a fill, a swatch hidden beside its name and named alone, and a turned-off slider.
+- **The checks:**
+  - `npm run check` passes, and `npm test`, 23 tests, passes.
+  - `npm run make`: `dist/` 300,192 bytes, 91,658 gzipped, up from 284,745 and 86,354.
+  - Drawn in WebKit by `scripts/snapshot.swift`: the Editing page, dark and light.
+- **In a browser:** PhotoDev's photo self-check, on the owner's Mac, an M3, on 2026-12-18, drives the slider in its release app:
+  - ten → on Exposure's handle moved it +0.10 EV;
+  - ⇧→ moved it +1.00 EV, and Page Down brought it back;
+  - "+0,5 EV" typed gave 0.5, and Esc dropped a typed 3;
+  - Temp typed as 4800 gave 4800 K;
+  - 60 points across the value moved it +2.69 EV, and +0.27 with Option;
+  - 40 points of the handle moved it +1.79 EV, and +0.18 with Option;
+  - a double-click on the name put it back to 0.
+
+  How long a change takes to reach the screen is in PhotoDev's notes, its step 2.14.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

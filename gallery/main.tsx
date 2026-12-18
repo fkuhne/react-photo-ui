@@ -4,7 +4,8 @@
 import { StrictMode, useEffect, useMemo, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { Icon, PHOTO_UI_VERSION, type IconName } from "../src";
-import { Buttons, Choices, Colour, Depth, Fields, Icons, Overview, Panels, Popovers, Space, Type } from "./pages";
+import { Buttons, Choices, Colour, Depth, Fields, Icons, Overview, Panels, Planned, Popovers, Space, Type } from "./pages";
+import { Editing } from "./editing";
 import { LibraryPanels } from "./library";
 import "../dist/tokens.css";
 import "../dist/controls.css";
@@ -33,6 +34,15 @@ const ROUTES: Route[] = [
   { path: "controls/popovers", title: "Popovers and dialogs", icon: "chevron-down", section: "Controls", page: () => <Popovers /> },
   { path: "controls/panels", title: "Panels, tags and trees", icon: "panel-left", section: "Controls", page: () => <Panels /> },
   { path: "library/panels", title: "Library panels", icon: "folder", section: "Library", page: () => <LibraryPanels /> },
+  { path: "editing/sliders", title: "Sliders and swatches", icon: "sliders-horizontal", section: "Editing", page: () => <Editing /> },
+  {
+    path: "editing/colour",
+    title: "Colour picker",
+    icon: "palette",
+    section: "Editing",
+    soon: "3.3",
+    page: () => <Planned title="Colour picker" what="A colour picker, a colour area and wheel, and colour fields, for when an app needs them, such as for colour grading." step="3.3" />,
+  },
 ];
 
 type Theme = "system" | "dark" | "light" | "paper";

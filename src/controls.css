@@ -548,6 +548,157 @@
   opacity: 0.4;
 }
 
+/* An editor's slider (plan step 3.1, record 0015), as Lightroom's: the name on the left and the
+   value on the right, a 2 px groove under them, a 14 px ring for a handle, filled while dragged, and
+   a fill from the slider's zero, between --pu-edit-from and --pu-edit-to. A coloured groove, the
+   app's --pu-edit-track, takes the fill's place. The track is inset by half the handle, so that the
+   handle stays whole at either end; the groove reaches the edges. */
+.pu-edit-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  row-gap: var(--pu-space-2);
+  min-width: 0;
+}
+
+.pu-edit-slider-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pu-space-6);
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pu-color-text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pu-edit-slider--changed .pu-edit-slider-name {
+  color: var(--pu-color-accent);
+}
+
+.pu-edit-slider-value,
+.pu-edit-slider-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--pu-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--pu-radius-control);
+  font: inherit;
+  font-size: var(--pu-font-size-text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pu-edit-slider-value {
+  background: none;
+  color: var(--pu-color-text-quiet);
+  cursor: ew-resize;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.pu-edit-slider-value:hover:not(:disabled) {
+  color: var(--pu-color-text);
+}
+
+.pu-edit-slider-value:focus-visible {
+  border-color: var(--pu-color-accent);
+}
+
+.pu-edit-slider-field {
+  width: 7em;
+  border-color: var(--pu-color-accent);
+  background: var(--pu-color-field);
+  color: var(--pu-color-text);
+  outline: none;
+}
+
+.pu-edit-slider-groove {
+  grid-column: 1 / -1;
+  position: relative;
+  padding: 0 7px;
+}
+
+.pu-edit-slider-groove::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--pu-color-edge);
+}
+
+.pu-edit-slider--coloured .pu-edit-slider-groove::before {
+  top: 6.5px;
+  height: 3px;
+  border-radius: 1.5px;
+  background: var(--pu-edit-track);
+}
+
+.pu-edit-slider-track {
+  position: relative;
+  height: 16px;
+}
+
+.pu-edit-slider-fill {
+  position: absolute;
+  top: 7px;
+  left: var(--pu-edit-from);
+  right: calc(100% - var(--pu-edit-to));
+  height: 2px;
+  background: var(--pu-color-text-quiet);
+}
+
+.pu-edit-slider-thumb {
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid var(--pu-color-text);
+  border-radius: var(--pu-radius-full);
+  background: var(--pu-color-panel);
+}
+
+.pu-edit-slider-thumb[data-dragging] {
+  background: var(--pu-color-text);
+}
+
+.pu-edit-slider-thumb[data-focus-visible] {
+  box-shadow: 0 0 0 2px var(--pu-color-accent);
+}
+
+.pu-edit-slider[data-disabled] {
+  opacity: 0.4;
+}
+
+.pu-edit-slider[data-disabled] .pu-edit-slider-value {
+  cursor: default;
+}
+
+/* A colour's swatch (plan step 3.2, record 0015): a dot, or a small square, of the app's colour,
+   sized by the text, so that it grows with the app's text size. */
+.pu-swatch {
+  display: inline-block;
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: var(--pu-radius-full);
+  background: var(--pu-swatch);
+}
+
+.pu-swatch--square {
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: var(--pu-radius-control);
+}
+
 /* Radio buttons: a circle of 14 px, the accent with a ring of the field's ground while chosen. */
 .pu-radio-group {
   display: flex;

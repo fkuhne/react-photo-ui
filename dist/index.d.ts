@@ -13,4 +13,6 @@ export { Tags, type TagItem, type TagsProps } from "./Tags";
 export { PopoverContainer } from "./PopoverContainer";
 export { Section, type SectionProps } from "./Section";
 export { Properties, Property, type PropertiesProps, type PropertyProps } from "./Properties";
+export { EditSlider, FINE, stepValue, typedNumber, type EditSliderProps } from "./EditSlider";
+export { Swatch, type SwatchProps } from "./Swatch";
 export * from "./library";

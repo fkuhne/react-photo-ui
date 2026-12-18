@@ -34,5 +34,9 @@ export { PopoverContainer } from "./PopoverContainer";
 export { Section, type SectionProps } from "./Section";
 export { Properties, Property, type PropertiesProps, type PropertyProps } from "./Properties";
 
+// PhotoDev's editing controls (plan phase 3, record 0015).
+export { EditSlider, FINE, stepValue, typedNumber, type EditSliderProps } from "./EditSlider";
+export { Swatch, type SwatchProps } from "./Swatch";
+
 // The library's model and panels, shared by PhotoMatch and PhotoDev (plan phase 5).
 export * from "./library";
