@@ -110,3 +110,6 @@ From the owner on 2026-12-15, in PhotoDev's work, asked whether the panels both 
 - [x] 5.8 Bursts and the help panels: PhotoMatch's bursts model, its Keyboard Shortcuts panel with each app's keys, and its welcome's frame, for PhotoDev's plan step 2.13d, the owner's pick of 2026-12-17 ("photo-ui, shared").
 
   Done on 2026-12-17, by record 0014's rules: `bursts.ts`, PhotoMatch's at `31ff2ae`, unchanged but for its import, with `serial` and `drive` in `PhotoInfo`; `KeysPanel`, its layout, the keys given as `sections`; `WelcomePanel`, its frame, the words given as children; their styles in `library.css`; on the site's Library panels page; 1 test. See [`docs/package.md`](../docs/package.md#step-58-bursts-and-the-help-panels).
+- [x] 5.9 Two icons for turning a photo: Lucide's square with an arrow round it, left and right, for PhotoDev's crop panel, whose turn buttons the owner took for an undo on 2026-12-17, as they had the reset's arrow (its plan step 2.13g).
+
+  Done on 2026-12-17, by record 0005's rules: `rotate-ccw-square` and `rotate-cw-square`, copied unchanged from `lucide-static` 1.82.0, the version of the others; on the site's Icons page by themselves; the icons' test counts 47. See [`docs/package.md`](../docs/package.md#step-59-two-icons-for-turning-a-photo).

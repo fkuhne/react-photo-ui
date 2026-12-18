@@ -238,6 +238,13 @@ On 2026-12-17, for PhotoDev's plan step 2.13d. The owner picked "photo-ui, share
 - **`scripts/panels.test.mjs`:** 1 test. It finds the bursts of five made-up frames: three that join, one five seconds on, and one from a second body of the same model. It also checks they're gathered, closed to their picked cover, and opened.
 - **The checks:** `npm run check` passes, and `npm test`, 19 tests, passes. `npm run make`: `dist/` 283,783 bytes, 86,204 gzipped. The panels weren't opened on screen here; PhotoDev's self-check opens them.
 
+## Step 5.9: two icons for turning a photo
+
+On 2026-12-17, for PhotoDev's plan step 2.13g. The owner took PhotoDev's turn buttons in its crop panel for an undo: they drew `rotate-ccw` and `rotate-cw`, the arrows its sections' Reset draws too.
+- **`icons/lucide/`:** `rotate-ccw-square.svg` and `rotate-cw-square.svg`, a square with an arrow round its corner, copied unchanged from the npm package `lucide-static` 1.82.0, the version of the others, under ISC. Its `rotate-ccw.svg` is the same, byte for byte, as the copy here. The package's SHA-256 was `4aac939c…a58405a`.
+- **The site:** the Icons page lists them by itself.
+- **The checks:** `npm run check` passes, and `npm test`, 19 tests, passes, the icons' test counting 47. `npm run make`: `dist/` 284,745 bytes, 86,354 gzipped.
+
 ## The popovers' theme
 
 On 2026-11-27, from the owner's look at the live site: a dropdown's list opened in the page's theme, not its panel's, bright orange in a green Paper panel. React Aria opens popovers in `<body>`, outside the element that sets `data-theme`. `PopoverContainer` says where they open; `Select` and `ComboBox` use it (`UNSTABLE_portalContainer`, 1.22.1), and the site gives each theme's panel its own. An app with one theme needs nothing. Not tried in a browser by me: the snapshot tool can't click.

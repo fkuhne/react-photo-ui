@@ -245,10 +245,24 @@ export declare const ICON_SHAPES: {
     }], readonly ["path", {
         readonly d: "M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13";
     }]];
+    readonly "rotate-ccw-square": readonly [readonly ["path", {
+        readonly d: "M20 9V7a2 2 0 0 0-2-2h-6";
+    }], readonly ["path", {
+        readonly d: "m15 2-3 3 3 3";
+    }], readonly ["path", {
+        readonly d: "M20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2";
+    }]];
     readonly "rotate-ccw": readonly [readonly ["path", {
         readonly d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8";
     }], readonly ["path", {
         readonly d: "M3 3v5h5";
+    }]];
+    readonly "rotate-cw-square": readonly [readonly ["path", {
+        readonly d: "M12 5H6a2 2 0 0 0-2 2v3";
+    }], readonly ["path", {
+        readonly d: "m9 8 3-3-3-3";
+    }], readonly ["path", {
+        readonly d: "M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2";
     }]];
     readonly "rotate-cw": readonly [readonly ["path", {
         readonly d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8";
