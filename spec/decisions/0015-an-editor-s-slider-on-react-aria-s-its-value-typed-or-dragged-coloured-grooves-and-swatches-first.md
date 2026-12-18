@@ -95,7 +95,7 @@ The owner's picks on 2026-12-18, each the recommendation: "React Aria's", "Click
 
 - [ ] Lightroom Classic types a value on a click on its number, moves it on a drag across the number, and moves finely with a key held, as this slider does. From memory; the owner can try it in Lightroom Classic 16.
 - [ ] On Windows, letting go of Alt after a fine drag doesn't open the window's menu bar. Not tried: the owner's Windows PC is where to see it.
-- [ ] A slider's change reaches PhotoDev's screen as fast as with the range input, about 18 ms at the median. PhotoDev's self-check measures it, beside ten changes made straight to the app (its record 0051).
+- [x] A slider's change reaches PhotoDev's screen as fast as with the range input. PhotoDev's photo self-check timed ten arrows on Exposure's handle beside the same ten changes made straight to the app, on the owner's Mac on 2026-12-18 (its record 0051, at its commit `b441ee7`): medians of 33.0 against 33.0 ms, 20.0 against 18.0, and 30.0 against 32.0, in three runs, each one or two frames of a 60 Hz screen.
 
 ## Sources
 
